@@ -45,7 +45,7 @@ input:focus{outline:2px solid #C4593A;outline-offset:1px}
 </button>
 </sc-for>
 </div>
-<p style="margin: 40px 0 0; text-align: center; font-size: 14px; color: #6E5E5B">¿Recibiste una invitación? Ábrela desde tu correo para crear tu acceso.</p>
+<p style="margin: 40px 0 0; text-align: center; font-size: 14px; color: #6E5E5B">¿Eres del equipo? Entra a Backstage con el correo con el que te invitamos.</p>
 </sc-if>
 
 <sc-if value="{{ isForm }}" hint-placeholder-val="{{ false }}">
@@ -59,33 +59,10 @@ input:focus{outline:2px solid #C4593A;outline-offset:1px}
 </div>
 </div>
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; justify-content: center; max-width: 460px">
-<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
-<h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 400; font-size: 36px">Inicia sesión</h2>
-<form onSubmit="{{ submit }}" style="margin-top: 28px; display: flex; flex-direction: column; gap: 18px">
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Correo electrónico
-<input type="email" required="required" autocomplete="email" placeholder="tu@correo.com" style="font: inherit; font-size: 16px; padding: 14px 16px; border: 1.5px solid #D9CFC3; border-radius: 6px; background: #FFFFFF; color: #493A38">
-</label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Contraseña
-<input type="password" required="required" autocomplete="current-password" style="font: inherit; font-size: 16px; padding: 14px 16px; border: 1.5px solid #D9CFC3; border-radius: 6px; background: #FFFFFF; color: #493A38">
-</label>
-<button type="button" onClick="{{ toRecover }}" style="align-self: flex-end; background: none; border: none; padding: 4px 0; font: inherit; font-size: 14px; color: #A8472A; text-decoration: underline; cursor: pointer">¿Olvidaste tu contraseña?</button>
-<button type="submit" style="background: #493A38; color: #FAF5EF; border: none; border-radius: 999px; padding: 16px; font: inherit; font-weight: 500; font-size: 16px; cursor: pointer">Entrar a mi espacio</button>
-</form>
-</sc-if>
-<sc-if value="{{ isRecover }}" hint-placeholder-val="{{ false }}">
-<h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 400; font-size: 36px">Recupera tu acceso</h2>
-<p style="margin: 12px 0 0; color: #6E5E5B; font-size: 15px">Te enviaremos un enlace a tu correo para crear una nueva contraseña.</p>
-<form onSubmit="{{ submit }}" style="margin-top: 24px; display: flex; flex-direction: column; gap: 18px">
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Correo electrónico
-<input type="email" required="required" autocomplete="email" placeholder="tu@correo.com" style="font: inherit; font-size: 16px; padding: 14px 16px; border: 1.5px solid #D9CFC3; border-radius: 6px; background: #FFFFFF; color: #493A38">
-</label>
-<button type="submit" style="background: #493A38; color: #FAF5EF; border: none; border-radius: 999px; padding: 16px; font: inherit; font-weight: 500; font-size: 16px; cursor: pointer">Enviar enlace</button>
-<button type="button" onClick="{{ toLogin }}" style="background: none; border: none; font: inherit; font-size: 14px; color: #6E5E5B; text-decoration: underline; cursor: pointer">Volver a iniciar sesión</button>
-</form>
-</sc-if>
-<sc-if value="{{ showNote }}" hint-placeholder-val="{{ false }}">
-<p role="status" style="margin: 20px 0 0; padding: 14px 16px; border: 1.5px dashed #C4593A; border-radius: 6px; font-size: 14px; background: #FFFFFF">Prototipo de diseño: el acceso real se conecta en la siguiente etapa.</p>
-</sc-if>
+<span style="font-family: 'Caveat', cursive; font-size: 26px; color: #A8472A">muy pronto</span>
+<h2 style="margin: 4px 0 0; font-family: 'Fraunces', serif; font-weight: 400; font-size: 36px; line-height: 1.1">{{ cur.soonTitle }}</h2>
+<p style="margin: 16px 0 0; color: #6E5E5B; font-size: 16px; line-height: 1.6">{{ cur.soonText }}</p>
+<a href="{{ cur.ctaHref }}" style="align-self: flex-start; margin-top: 28px; background: #493A38; color: #FAF5EF; border-radius: 999px; padding: 16px 28px; font-weight: 500; font-size: 16px; text-decoration: none">{{ cur.ctaLabel }}</a>
 </div>
 </div>
 </sc-if>
@@ -99,11 +76,11 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { space: null, mode: 'login', note: false }; }
   renderVals() {
     const defs = [
-      { id: 'team', label: 'EQUIPO', title: 'Tras bambalinas.', desc: 'Para quienes organizamos, investigamos, creamos y coordinamos ENTRE.', bg: '#EFAD83' },
-      { id: 'brands', label: 'MARCAS', title: 'El espacio de tu marca.', desc: 'Sigue tu proyecto, tus sesiones y lo que descubrimos.', bg: '#F6D7C5' },
-      { id: 'explorers', label: 'COMUNIDAD', title: 'Tu lugar en ENTRE.', desc: 'Tus invitaciones, tus marcas probadas y tu perfil.', bg: '#E7B5BE' }
+      { id: 'team', label: 'BACKSTAGE', title: 'Tras bambalinas.', desc: 'Para quienes organizamos, investigamos, creamos y coordinamos ENTRE.', bg: '#EFAD83' },
+      { id: 'brands', label: 'MARCAS', title: 'El espacio de tu marca.', desc: 'Sigue tu proyecto, tus sesiones y lo que descubrimos.', bg: '#F6D7C5', soonTitle: 'Estamos preparando el espacio de tu marca.', soonText: 'Aquí vas a poder seguir tu temporada en el estudio, tus reportes de pistas y lo que vamos descubriendo con tu marca. Mientras lo terminamos, cuéntanos de tu marca y platicamos.', ctaHref: (window.DCMount ? '/para-marcas/' : 'Marcas.dc.html') + '#platiquemos', ctaLabel: 'Quiero platicar →' },
+      { id: 'explorers', label: 'EXPLORADORAS', title: 'Tu lugar en ENTRE.', desc: 'Tus invitaciones, tus marcas probadas y tu perfil.', bg: '#E7B5BE', soonTitle: 'Tu lugar en ENTRE está en camino.', soonText: 'Aquí vas a ver tus invitaciones, las marcas que has explorado y tu perfil. Mientras lo terminamos, súmate a la comunidad y te avisamos cuando abra.', ctaHref: window.DCMount ? '/para-exploradoras/' : 'Exploradoras.dc.html', ctaLabel: 'Quiero ser exploradora →' }
     ];
-    const spaces = defs.map((d) => ({ ...d, pick: () => this.setState({ space: d.id, mode: 'login', note: false }) }));
+    const spaces = defs.map((d) => ({ ...d, pick: () => { if (d.id === 'team') { window.location.href = '/backstage/'; return; } this.setState({ space: d.id }); } }));
     const cur = spaces.find((s) => s.id === this.state.space) || spaces[0];
     return {
       spaces, cur,
