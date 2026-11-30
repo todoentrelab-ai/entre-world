@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENTRE — Del otro lado de la sábana · Temporada de fin de año 2026</title>
+<meta name="description" content="ENTRE · Consumer Experience Studio en Hermosillo. Marcas de aquí y las mujeres que las eligen.">
+<link rel="icon" href="/assets/entre-logo.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Caveat:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF5EF}
+a{color:#493A38}a:hover{color:#A8472A}
+.nav a{text-decoration:none}
+.tilt{transition:transform .4s ease}.tilt:hover{transform:rotate(-1.5deg) scale(1.01)}
+.lift{transition:transform .25s ease}.lift:hover{transform:translateY(-4px)}
+.tela{position:absolute;top:30px;bottom:0;width:51%;transition:transform 1.4s cubic-bezier(.75,0,.2,1);background:repeating-linear-gradient(90deg,#F6EFE6 0 30px,#EADFD1 30px 44px,#FAF5EF 44px 74px,#EFE5D8 74px 88px);box-shadow:inset 0 -60px 80px rgba(73,58,56,.07)}
+.tela.izq{left:0;border-bottom-right-radius:40% 6%}
+.tela.der{right:0;border-bottom-left-radius:40% 6%}
+.pinza{position:absolute;top:18px;width:10px;height:30px;background:#C9A47A;border-radius:3px;box-shadow:0 1px 0 #8A6A45}
+.velo{transition:opacity .5s ease}
+.abrir{transition:transform .2s ease}.abrir:hover{transform:scale(1.04) rotate(-1deg)}
+@keyframes ondea{0%,100%{transform:skewX(0)}50%{transform:skewX(-0.6deg)}}
+.ondea{animation:ondea 5s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="background: #FAF5EF; color: #493A38; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+
+<!-- CORTINA DE ENTRADA -->
+<sc-if value="{{ showCurtain }}" hint-placeholder-val="{{ true }}">
+<div role="dialog" aria-modal="true" aria-label="{{ etiqueta }}" style="position: fixed; inset: 0; z-index: 50; overflow: hidden; background: rgba(73,58,56,{{ fondo }})">
+<div style="position: absolute; top: 30px; left: 0; right: 0; height: 2px; background: #8A6A45"></div>
+<div class="tela izq ondea" style="transform: {{ leftT }}"><span class="pinza" style="left: 18%"></span><span class="pinza" style="left: 62%"></span></div>
+<div class="tela der ondea" style="transform: {{ rightT }}"><span class="pinza" style="left: 30%"></span><span class="pinza" style="left: 78%"></span></div>
+<div class="velo" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; opacity: {{ velo }}">
+<img src="/assets/entre-logo.png" alt="ENTRE studio" style="height: 30px; width: auto; display: block">
+<span style="margin-top: 34px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #A8472A">{{ etiqueta }}</span>
+<p style="margin: 16px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(44px, 6vw, 84px); line-height: 1; letter-spacing: -0.02em">{{ titulo1 }} <em style="color: #C4593A">{{ titulo2 }}</em></p>
+<p style="margin: 18px 0 0; font-family: 'Caveat', cursive; font-size: 30px; color: #8A3A20">{{ susurro }}</p>
+<button type="button" class="abrir" onClick="{{ abrir }}" style="margin-top: 34px; font: inherit; font-weight: 500; background: #493A38; color: #FAF5EF; border: none; border-radius: 999px; padding: 18px 34px; min-height: 44px; cursor: pointer">Corre la sábana ✦</button>
+</div>
+</div>
+</sc-if>
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(250,245,239,0.95); border-bottom: 1px solid #E9E1D6">
+<div style="max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="/" aria-label="ENTRE studio, inicio" style="display: flex"><img src="/assets/entre-logo.png" alt="ENTRE studio" style="height: 34px; width: auto; display: block"></a>
+<nav class="nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; align-items: center">
+<a href="/#que-es">¿Qué es ENTRE?</a>
+<a href="/para-marcas/">Para marcas</a>
+<a href="/para-descubrir/">Para descubrir</a>
+<a href="/#experiencias">Experiencias</a>
+<a href="/conocenos/">Conócenos</a>
+<a href="/entrar/" style="font-size: 13px; color: #6E5E5B; border: 1px solid #D9CFC3; border-radius: 999px; padding: 6px 14px">Entrar</a>
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1.2 1 520px; min-width: 0">
+<span style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #A8472A">{{ etiqueta }}</span>
+<h1 style="margin: 18px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(48px, 6.4vw, 92px); line-height: 0.98; letter-spacing: -0.02em">{{ titulo1 }} <em style="color: #C4593A">{{ titulo2 }}</em></h1>
+<p style="margin: 26px 0 0; font-size: 19px; max-width: 560px">{{ entrada }}</p>
+<p style="margin: 18px 0 0; font-family: 'Caveat', cursive; font-size: 30px; color: #8A3A20">{{ frase }}</p>
+<div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px">
+<a href="/para-marcas/#platiquemos" style="text-decoration: none; background: #493A38; color: #FAF5EF; padding: 16px 28px; border-radius: 999px; font-weight: 500">Quiero asomarme →</a>
+<a href="#niveles" style="text-decoration: none; border: 1.5px solid #493A38; padding: 15px 28px; border-radius: 999px; font-weight: 500">Ver niveles y precios</a>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; height: 500px; border-radius: 10px; overflow: hidden; position: relative; background: #F6D7C5">
+<img src="{{ imagen }}" alt="{{ imagenAlt }}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; bottom: 22px; left: 22px; background: rgba(250,245,239,0.94); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600">{{ cuando }}</span>
+</div>
+</section>
+
+<!-- DE QUÉ SE TRATA -->
+<section style="background: #E9E1D6">
+<div style="max-width: 1280px; margin: 0 auto; padding: 96px 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 340px; min-width: 0">
+<span style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A3A20">¿De qué se trata?</span>
+<h2 style="margin: 16px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(34px, 4.2vw, 52px); line-height: 1.05">Un grupo de marcas de aquí, en el estudio, durante diciembre.</h2>
+</div>
+<p style="flex: 1.3 1 460px; min-width: 0; margin: 0; font-size: 18px">Montamos un espacio con la temática de la temporada y ahí viven los productos de las marcas participantes todo el mes. Exploradoras de Hermosillo llegan, ven, tocan, comparan y platican. Nosotras diseñamos el encuentro, observamos y anotamos lo que sienten, prefieren y dicen. Al final, cada marca se lleva lo que descubrimos para planear su 2027.</p>
+</div>
+<div style="margin-top: 52px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: #D9CFC3; border: 1px solid #D9CFC3; border-radius: 10px; overflow: hidden">
+<div style="background: #FAF5EF; padding: 28px"><span style="font-family: 'Fraunces', serif; font-size: 34px; color: #C4593A">01</span><h3 style="margin: 6px 0 6px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 23px">Un público nuevo</h3><p style="margin: 0; font-size: 15px">Gente que todavía no conoce tu marca la descubre en persona.</p></div>
+<div style="background: #FAF5EF; padding: 28px"><span style="font-family: 'Fraunces', serif; font-size: 34px; color: #C4593A">02</span><h3 style="margin: 6px 0 6px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 23px">Personas reales</h3><p style="margin: 0; font-size: 15px">Mujeres de aquí, como tus clientas, no un panel de pantalla.</p></div>
+<div style="background: #FAF5EF; padding: 28px"><span style="font-family: 'Fraunces', serif; font-size: 34px; color: #C4593A">03</span><h3 style="margin: 6px 0 6px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 23px">Una experiencia diseñada</h3><p style="margin: 0; font-size: 15px">El encuentro se arma alrededor de lo que tu marca quiere saber.</p></div>
+<div style="background: #FAF5EF; padding: 28px"><span style="font-family: 'Fraunces', serif; font-size: 34px; color: #C4593A">04</span><h3 style="margin: 6px 0 6px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 23px">Miradas que escuchar</h3><p style="margin: 0; font-size: 15px">Dos turnos al día, seis días a la semana, alguien observa y anota.</p></div>
+<div style="background: #FAF5EF; padding: 28px"><span style="font-family: 'Fraunces', serif; font-size: 34px; color: #C4593A">05</span><h3 style="margin: 6px 0 6px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 23px">Aprendizajes para 2027</h3><p style="margin: 0; font-size: 15px">Pistas durante el mes y un reporte al cerrar, para decidir con calma.</p></div>
+<div style="background: #FAF5EF; padding: 28px"><span style="font-family: 'Fraunces', serif; font-size: 34px; color: #C4593A">06</span><h3 style="margin: 6px 0 6px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 23px">Una edición cuidada</h3><p style="margin: 0; font-size: 15px">Pocas marcas, elegidas con curaduría, para que cada una luzca.</p></div>
+</div>
+</div>
+</section>
+
+<!-- QUÉ LA HACE DISTINTA -->
+<section style="max-width: 1280px; margin: 0 auto; padding: 104px 32px">
+<span style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #A8472A">Qué tiene de especial una temporada</span>
+<h2 style="margin: 16px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(34px, 4.2vw, 52px); line-height: 1.05; max-width: 820px">Es el mismo estudio de siempre, pero con historia, fecha y compañía.</h2>
+<div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div class="tilt" style="background: #F6D7C5; border-radius: 10px; padding: 28px"><span style="font-family: 'Fraunces', serif; font-style: italic; font-size: 21px; color: #8A3A20">Una temática</span><p style="margin: 10px 0 0; font-size: 15px">{{ tematica }}</p></div>
+<div class="tilt" style="background: #EFAD83; border-radius: 10px; padding: 28px"><span style="font-family: 'Fraunces', serif; font-style: italic; font-size: 21px; color: #6B2C17">Una fecha</span><p style="margin: 10px 0 0; font-size: 15px">Todas arrancamos en diciembre. Cupo cerrado: cuando se llena, se llena.</p></div>
+<div class="tilt" style="background: #E7B5BE; border-radius: 10px; padding: 28px"><span style="font-family: 'Fraunces', serif; font-style: italic; font-size: 21px; color: #7A3349">Una vitrina compartida</span><p style="margin: 10px 0 0; font-size: 15px">Tu marca junto a otras marcas de aquí, con contenido y redes de la temporada.</p></div>
+<div class="tilt" style="background: #DCE3D6; border-radius: 10px; padding: 28px"><span style="font-family: 'Fraunces', serif; font-style: italic; font-size: 21px; color: #3F5238">Exploradoras convocadas</span><p style="margin: 10px 0 0; font-size: 15px">Invitamos a la comunidad especialmente para la temporada.</p></div>
+</div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section style="background: #493A38; color: #FAF5EF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 32px">
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(34px, 4.2vw, 52px)">Así corre la temporada</h2>
+<ol style="list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; border-top: 1px solid #6E5E5B">
+<li style="padding: 26px 24px 26px 0; border-bottom: 1px solid #6E5E5B"><span style="font-family: 'Caveat', cursive; font-size: 28px; color: #EFAD83">1 · te asomas</span><p style="margin: 8px 0 0; font-size: 15px; color: #E9E1D6">Llenas el formulario y nos cuentas de tu marca.</p></li>
+<li style="padding: 26px 24px 26px 0; border-bottom: 1px solid #6E5E5B"><span style="font-family: 'Caveat', cursive; font-size: 28px; color: #EFAD83">2 · un café</span><p style="margin: 8px 0 0; font-size: 15px; color: #E9E1D6">Platicamos, vemos si hacemos buena mancuerna y elegimos tu nivel.</p></li>
+<li style="padding: 26px 24px 26px 0; border-bottom: 1px solid #6E5E5B"><span style="font-family: 'Caveat', cursive; font-size: 28px; color: #EFAD83">3 · montamos</span><p style="margin: 8px 0 0; font-size: 15px; color: #E9E1D6">Recibimos tu producto y lo acomodamos en el espacio de la temporada.</p></li>
+<li style="padding: 26px 24px 26px 0; border-bottom: 1px solid #6E5E5B"><span style="font-family: 'Caveat', cursive; font-size: 28px; color: #EFAD83">4 · observamos</span><p style="margin: 8px 0 0; font-size: 15px; color: #E9E1D6">Exploradoras lo descubren; nosotras anotamos y te mandamos pistas.</p></li>
+<li style="padding: 26px 24px 26px 0; border-bottom: 1px solid #6E5E5B"><span style="font-family: 'Caveat', cursive; font-size: 28px; color: #EFAD83">5 · te contamos</span><p style="margin: 8px 0 0; font-size: 15px; color: #E9E1D6">Tu reporte final, de 5 a 7 días hábiles después de cerrar.</p></li>
+</ol>
+</div>
+</section>
+
+<!-- NIVELES -->
+<section id="niveles" style="max-width: 1280px; margin: 0 auto; padding: 104px 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">
+<div style="flex: 1 1 520px; min-width: 0">
+<span style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #A8472A">Encuentra tu etapa</span>
+<h2 style="margin: 16px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(34px, 4.2vw, 52px); line-height: 1.05">Cada marca tiene algo distinto que descubrir.</h2>
+</div>
+<span style="font-family: 'Caveat', cursive; font-size: 28px; color: #8A3A20; transform: rotate(-3deg); display: inline-block">precio especial de diciembre ✦</span>
+</div>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px">
+<div class="lift" style="background: #FFFFFF; border: 1px solid #E9E1D6; border-radius: 12px; padding: 28px; display: flex; flex-direction: column">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E5E5B">Emerging</span>
+<h3 style="margin: 8px 0 0; font-family: 'Fraunces', serif; font-weight: 400; font-size: 24px">Para ver cómo reacciona la gente</h3>
+<span style="margin-top: 18px; font-size: 13px; color: #6E5E5B">Tarifa desde enero <s>$12,000</s> al mes</span>
+<p style="margin: 4px 0 0; font-family: 'Fraunces', serif; font-size: 40px; line-height: 1">$7,500 <span style="font-family: 'Instrument Sans', sans-serif; font-size: 14px; color: #6E5E5B">al mes</span></p>
+</div>
+<div class="lift" style="background: #493A38; color: #FAF5EF; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; position: relative">
+<span style="position: absolute; top: -16px; right: 20px; background: #EFAD83; color: #493A38; font-family: 'Caveat', cursive; font-size: 22px; padding: 2px 12px; border-radius: 4px; transform: rotate(3deg)">nuestra recomendación</span>
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F6D7C5">Established</span>
+<h3 style="margin: 8px 0 0; font-family: 'Fraunces', serif; font-weight: 400; font-size: 24px">Para saber por qué te eligen <em>(o por qué no)</em></h3>
+<span style="margin-top: 18px; font-size: 13px; color: #E9E1D6">Tarifa desde enero <s>$15,500</s> al mes</span>
+<p style="margin: 4px 0 0; font-family: 'Fraunces', serif; font-size: 40px; line-height: 1">$9,900 <span style="font-family: 'Instrument Sans', sans-serif; font-size: 14px; color: #E9E1D6">al mes</span></p>
+</div>
+<div class="lift" style="background: #FFFFFF; border: 1px solid #E9E1D6; border-radius: 12px; padding: 28px; display: flex; flex-direction: column">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E5E5B">Expanding</span>
+<h3 style="margin: 8px 0 0; font-family: 'Fraunces', serif; font-weight: 400; font-size: 24px">Para decidir qué sigue</h3>
+<span style="margin-top: 18px; font-size: 13px; color: #6E5E5B">Tarifa desde enero <s>$22,500</s> al mes</span>
+<p style="margin: 4px 0 0; font-family: 'Fraunces', serif; font-size: 40px; line-height: 1">$14,500 <span style="font-family: 'Instrument Sans', sans-serif; font-size: 14px; color: #6E5E5B">al mes</span></p>
+</div>
+</div>
+<div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14px; color: #5C4D4A">
+<span>· Precios por mes, en pesos mexicanos, con IVA incluido.</span>
+<span>· Estancia mínima de 2 meses. El precio especial aplica al mes de diciembre de 2026; desde enero corre la tarifa regular.</span>
+</div>
+<div style="margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px">
+<a href="/para-marcas/#tarifas" style="text-decoration: none; border: 1.5px solid #493A38; padding: 14px 24px; border-radius: 999px; font-weight: 500">Ver qué incluye cada nivel</a>
+<a href="/para-marcas/#platiquemos" style="text-decoration: none; background: #493A38; color: #FAF5EF; padding: 15px 26px; border-radius: 999px; font-weight: 500">Me interesa →</a>
+</div>
+</section>
+
+<!-- CIERRE -->
+<section style="max-width: 1280px; margin: 0 auto; padding: 0 32px 104px">
+<div style="background: #EFAD83; border-radius: 12px; padding: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 480px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(40px, 5vw, 64px); line-height: 1">¿Te asomas?</h2>
+<p style="margin: 14px 0 0; max-width: 520px">Cuéntanos de tu patio. Te escribimos para platicar y ver si tu marca encaja en esta temporada.</p>
+</div>
+<a href="/para-marcas/#platiquemos" style="text-decoration: none; background: #493A38; color: #FAF5EF; padding: 16px 28px; border-radius: 999px; font-weight: 500">Quiero asomarme →</a>
+</div>
+<p style="margin: 22px 0 0; font-size: 13px; color: #6E5E5B; max-width: 860px">Lo que descubrimos es cualitativo: no es estadísticamente representativo ni garantiza ventas, alcance o conversión. La participación está sujeta a curaduría y espacio disponible. Las marcas aportan producto o muestras según lo acordado. Servicios fuera de cada nivel se cotizan aparte.</p>
+</section>
+
+<footer style="background: #2E2422; color: #E9E1D6">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; font-size: 14px">
+<img src="/assets/entre-logo-ivory.png" alt="ENTRE studio" style="height: 28px; width: auto; display: block">
+<span><a href="mailto:todo.entrelab@gmail.com" style="color: #FAF5EF">todo.entrelab@gmail.com</a> · <a href="https://instagram.com/entre_world" style="color: #FAF5EF">@entre_world</a></span>
+<a href="/privacidad/" style="color: #B8AAA4">Aviso de privacidad</a>
+</div>
+</footer>
+</div>
+</template>
+<script src="/dc-lite.js"></script>
+<script>
+
+// ── TEMA DE LA TEMPORADA ── Para cambiar de temporada, cambia solo este bloque.
+const TEMA = {
+  etiqueta: 'Temporada de fin de año · 2026',
+  titulo1: 'Del otro lado',
+  titulo2: 'de la sábana',
+  susurro: '¿qué habrá del otro lado?',
+  entrada: 'Tu marca conoce muy bien su patio. Pero del otro lado de la sábana hay gente que todavía no te ha visto… y que podría elegirte. Esta temporada la corremos juntas.',
+  frase: 'del otro lado también es casa ✦',
+  cuando: 'Diciembre 2026 · Blvd. Morelos, Hermosillo',
+  imagen: '/assets/del-otro-lado.jpg',
+  imagenAlt: 'Una sábana tendida al sol deja ver, del otro lado, productos de marcas locales',
+  tematica: 'Fin de año: regalos, antojos y lo que elegimos para cerrar el año. El espacio entero cuenta esa historia.'
+};
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { fase: 'cerrada' }; }
+  renderVals() {
+    const f = this.state.fase;
+    const corriendo = f === 'corriendo';
+    return Object.assign({}, TEMA, {
+      showCurtain: f !== 'abierta',
+      leftT: corriendo ? 'translateX(-104%)' : 'translateX(0)',
+      rightT: corriendo ? 'translateX(104%)' : 'translateX(0)',
+      velo: corriendo ? '0' : '1',
+      fondo: corriendo ? '0' : '0.04',
+      abrir: () => {
+        if (this.state.fase !== 'cerrada') return;
+        this.setState({ fase: 'corriendo' });
+        setTimeout(() => this.setState({ fase: 'abierta' }), 1450);
+      }
+    });
+  }
+}
+
+DCMount(Component);
+</script>
+</body>
+</html>

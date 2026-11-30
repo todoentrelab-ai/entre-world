@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENTRE — Inicio</title>
+<meta name="description" content="ENTRE · Consumer Experience Studio en Hermosillo. Marcas de aquí y las mujeres que las eligen.">
+<link rel="icon" href="/assets/entre-logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Caveat:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF5EF}
+a{color:#493A38}a:hover{color:#A8472A}
+.btn-dark:hover{background:#2E2422 !important}
+.door:hover{transform:translateY(-4px)}
+.nav a{text-decoration:none}
+.card:hover{transform:translateY(-4px)}
+.cloth-wrap{--x:-500px;--y:-500px}
+.cloth{background-color:#F3ECE2;background-image:repeating-linear-gradient(0deg,rgba(73,58,56,.045) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(73,58,56,.04) 0 1px,transparent 1px 3px),linear-gradient(100deg,rgba(255,255,255,.55),rgba(73,58,56,.09) 28%,rgba(255,255,255,.45) 52%,rgba(73,58,56,.12) 78%,rgba(255,255,255,.4));-webkit-mask-image:radial-gradient(circle 150px at var(--x) var(--y),transparent 50%,#000 100%);mask-image:radial-gradient(circle 150px at var(--x) var(--y),transparent 50%,#000 100%)}
+@keyframes hw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.hw{display:inline-block;animation:hw 1.8s steps(30) .4s both}
+@keyframes wig{0%,100%{rotate:0deg}30%{rotate:4deg}70%{rotate:-3deg}}
+.stk:hover{animation:wig .5s ease}.stk:active{cursor:grabbing}
+.tilt{transition:transform .4s ease}.tilt:hover{transform:rotate(-1.5deg) scale(1.01)}
+@keyframes march{to{stroke-dashoffset:-64}}
+.route{animation:march 2.4s linear infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="background: #FAF5EF; color: #493A38; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+
+<!-- HEADER -->
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(250,245,239,0.95); border-bottom: 1px solid #E9E1D6">
+<div style="max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="/" aria-label="ENTRE studio, inicio" style="display: flex; align-items: center"><img src="/assets/entre-logo.png" alt="ENTRE studio" style="height: 34px; width: auto; display: block"></a>
+<nav class="nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; align-items: center">
+<a href="#que-es">¿Qué es ENTRE?</a>
+<a href="/para-marcas/">Para marcas</a>
+<a href="/para-descubrir/">Para descubrir</a>
+<a href="#experiencias">Experiencias</a>
+<a href="/conocenos/">Conócenos</a>
+<a href="/entrar/" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #6E5E5B; border: 1px solid #D9CFC3; border-radius: 999px; padding: 6px 14px">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+Entrar</a>
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section style="max-width: 1280px; margin: 0 auto; padding: 64px 32px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1.15 1 540px; min-width: 0">
+<p style="margin: 0 0 18px; font-family: 'Caveat', cursive; font-size: 30px; color: #A8472A"><span class="hw">hay algo detrás de cada elección</span></p>
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(46px, 6.2vw, 84px); line-height: 1; letter-spacing: -0.02em">Juntamos marcas de aquí con las mujeres que <em style="font-style: italic; color: #C4593A">las eligen.</em></h1>
+<p style="margin: 28px 0 0; font-size: 19px; max-width: 560px">Ellas descubren las marcas antes que nadie, las prueban y dicen lo que de verdad piensan. Las marcas se enteran de qué les encanta, qué no se entiende y qué las haría comprar.</p>
+<p style="margin: 14px 0 0; font-size: 15px; color: #6E5E5B">Desde Hermosillo, Sonora, para marcas mexicanas y de habla hispana.</p>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<a class="door" href="/para-marcas/" style="text-decoration: none; color: #493A38; background: #F6D7C5; border-radius: 10px; padding: 30px 32px; display: flex; flex-direction: column; gap: 10px; transition: transform .2s">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">Tengo una marca</span>
+<span style="font-family: 'Fraunces', serif; font-size: 28px; line-height: 1.15">Quiero saber qué piensan mis clientas y que más gente me conozca.</span>
+<span style="font-size: 15px; font-weight: 600">Ver cómo funciona →</span>
+</a>
+<a class="door" href="/para-descubrir/" style="text-decoration: none; color: #493A38; background: #E7B5BE; border-radius: 10px; padding: 30px 32px; display: flex; flex-direction: column; gap: 10px; transition: transform .2s">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">Me encanta descubrir</span>
+<span style="font-family: 'Fraunces', serif; font-size: 28px; line-height: 1.15">Quiero probar marcas de aquí antes que nadie y decir lo que pienso.</span>
+<span style="font-size: 15px; font-weight: 600">Quiero entrarle →</span>
+</a>
+</div>
+</section>
+
+<!-- PHOTO STRIP · DEL OTRO LADO -->
+<section ref="{{ setStrip }}" style="position: relative; max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 16px">
+<div class="cloth-wrap" ref="{{ setCloth }}" onPointerMove="{{ moveCloth }}" onPointerLeave="{{ leaveCloth }}" style="flex: 2 1 420px; height: 420px; position: relative; border-radius: 8px; overflow: hidden; background: #EFAD83">
+<img src="/assets/del-otro-lado.jpg" alt="Manos abriendo una cajita con aretes dorados con piedra verde sobre una mesa de madera, junto a una nota escrita a mano" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; display: block">
+<span style="position: absolute; top: 18px; left: 18px; font-family: 'Fraunces', serif; font-style: italic; font-size: 22px; color: #493A38; background: rgba(250,245,239,0.9); padding: 4px 14px; border-radius: 999px">del otro lado…</span>
+<div class="cloth" style="position: absolute; inset: 0; transition: transform .9s cubic-bezier(.6,.05,.3,1); transform: {{ clothTf }}; display: flex; align-items: center; justify-content: center">
+<span class="hw" style="font-family: 'Caveat', cursive; font-size: 30px; color: #8A3A20; transform: rotate(-3deg)">pasa el cursor… hay algo detrás</span>
+</div>
+<button type="button" onClick="{{ toggleCloth }}" style="position: absolute; right: 16px; bottom: 16px; background: #493A38; color: #FAF5EF; border: none; border-radius: 999px; padding: 12px 20px; min-height: 44px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ clothLabel }}</button>
+</div>
+<div class="tilt" style="flex: 1 1 260px; height: 420px; position: relative; overflow: hidden; background: #E7B5BE; border-radius: 190px 190px 8px 8px"><img src="/assets/mujeres-platicando.jpg" alt="Vista desde arriba de tres mujeres sentadas en unas escaleras al sol, con bebidas y bolsas, platicando" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block"></div>
+<sc-for list="{{ stickers }}" as="s" hint-placeholder-count="3">
+<button type="button" class="stk" onPointerDown="{{ s.down }}" aria-label="Sticker: {{ s.text }}. Puedes arrastrarlo." style="position: absolute; left: {{ s.left }}; top: {{ s.top }}; transform: rotate({{ s.rot }}); touch-action: none; cursor: grab; user-select: none; border: 1.5px solid #493A38; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-family: {{ s.font }}; font-size: {{ s.size }}; color: #493A38; background: {{ s.bg }}; box-shadow: 0 3px 0 rgba(73,58,56,0.15)">{{ s.text }}</button>
+</sc-for>
+</section>
+
+<!-- QUÉ ES -->
+<section id="que-es" style="max-width: 1280px; margin: 0 auto; padding: 112px 32px">
+<span style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #A8472A">¿Qué es ENTRE?</span>
+<h2 style="margin: 18px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.06; max-width: 900px">Somos espejo para las marcas y la amiga que siempre encuentra cosas buenas.</h2>
+<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border: 1px solid #E9E1D6; border-radius: 8px; padding: 32px">
+<span style="font-family: 'Fraunces', serif; font-style: italic; font-size: 22px; color: #A8472A">Espejo</span>
+<p style="margin: 10px 0 0; font-size: 17px">Le mostramos a tu marca cómo la ven tus clientas, que no siempre es como tú crees.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E9E1D6; border-radius: 8px; padding: 32px">
+<span style="font-family: 'Fraunces', serif; font-style: italic; font-size: 22px; color: #A8472A">Vitrina</span>
+<p style="margin: 10px 0 0; font-size: 17px">Damos a conocer tu marca con gente nueva, en persona y en nuestras redes.</p>
+</div>
+<div style="background: #493A38; color: #FAF5EF; border-radius: 8px; padding: 32px">
+<span style="font-family: 'Fraunces', serif; font-style: italic; font-size: 22px; color: #F6D7C5">Y para ti, la amiga</span>
+<p style="margin: 10px 0 0; font-size: 17px">que siempre encuentra marcas buenas de aquí y te las cuenta antes que a nadie.</p>
+</div>
+</div>
+</section>
+
+<!-- EJEMPLO · LIBRETA DE CAMPO -->
+<section ref="{{ setNote }}" style="background: #F6D7C5; overflow: hidden">
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 32px">
+<span style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A3A20">Un ejemplo vale más</span>
+<h2 style="margin: 18px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.06; max-width: 860px">Una marca de aretes descubrió que su empaque no se entendía.</h2>
+<p style="margin: 14px 0 0; color: #5C4D4A">Así se ve una página de nuestra libreta de campo.</p>
+
+<div style="position: relative; margin-top: 52px; background-color: #FFFDF8; background-image: linear-gradient(90deg, transparent 63px, #E7B5BE 63px, #E7B5BE 65px, transparent 65px), repeating-linear-gradient(180deg, transparent 0, transparent 39px, #EADFD3 39px, #EADFD3 40px); border-radius: 6px; padding: 40px 40px 56px 92px; transform: rotate(-0.6deg); box-shadow: 0 2px 0 #E2C6B4, 0 18px 40px -24px rgba(73,58,56,0.35)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: baseline">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6E5E5B">Libreta de campo · Sesión de ejemplo</span>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; border: 1.5px dashed #8A3A20; color: #8A3A20; padding: 4px 10px; border-radius: 4px; transform: rotate(3deg)">EJEMPLO · AÚN NO ES UN CASO REAL</span>
+</div>
+
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1.2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 30px">
+<div style="opacity: {{ n1.op }}; transform: {{ n1.tf }}; transition: opacity .7s ease .1s, transform .7s ease .1s">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6E5E5B">La duda de la marca</span>
+<p style="margin: 4px 0 0; font-family: 'Caveat', cursive; font-size: 36px; line-height: 1.1">"Los ven, les encantan… pero no se los llevan."</p>
+</div>
+<div style="opacity: {{ n2.op }}; transform: {{ n2.tf }}; transition: opacity .7s ease .5s, transform .7s ease .5s">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6E5E5B">Lo que pasó en la mesa</span>
+<p style="margin: 4px 0 0; font-family: 'Caveat', cursive; font-size: 30px; line-height: 1.2">Se los probaron frente al espejo. Les gustaron. Luego voltearon la cajita, buscando algo.</p>
+</div>
+<div style="opacity: {{ n3.op }}; transform: {{ n3.tf }}; transition: opacity .7s ease .9s, transform .7s ease .9s">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6E5E5B">Lo que vimos</span>
+<p style="margin: 4px 0 0; font-family: 'Caveat', cursive; font-size: 30px; line-height: 1.2">Nadie sabía de qué material eran… y por eso dudaban del precio.</p>
+<svg viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 92%; height: 14px"><path d="M2 9 C 120 3, 260 13, 400 7 S 560 4, 598 8" fill="none" stroke="#C4593A" stroke-width="3" stroke-linecap="round" stroke-dasharray="640" stroke-dashoffset="{{ dash }}" style="transition: stroke-dashoffset 1.1s ease 1.5s"></path></svg>
+</div>
+<div style="position: relative; align-self: flex-start; padding: 18px 28px; opacity: {{ n4.op }}; transform: {{ n4.tf }}; transition: opacity .7s ease 1.9s, transform .7s ease 1.9s">
+<svg viewBox="0 0 520 130" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M30 70 C 30 20, 480 10, 500 60 C 515 110, 60 130, 22 80 C 10 60, 60 30, 120 28" fill="none" stroke="#493A38" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1500" stroke-dashoffset="{{ dashOval }}" style="transition: stroke-dashoffset 1.4s ease 2.3s"></path></svg>
+<span style="position: relative; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8A3A20">Lo que cambió</span>
+<p style="position: relative; margin: 2px 0 0; font-family: 'Caveat', cursive; font-size: 34px; line-height: 1.1">Poner el material al frente del empaque.</p>
+</div>
+</div>
+<div style="flex: 0.8 1 260px; min-width: 0; position: relative; min-height: 360px">
+<span style="position: absolute; top: 0; left: 6%; background: #F6D7C5; padding: 22px 20px; width: 170px; font-family: 'Caveat', cursive; font-size: 28px; line-height: 1.1; box-shadow: 0 2px 0 rgba(73,58,56,0.12); opacity: {{ q1.op }}; transform: rotate(-5deg) {{ q1.tf }}; transition: opacity .5s ease .7s, transform .5s ease .7s">"¿son de plata?"</span>
+<span style="position: absolute; top: 120px; right: 2%; background: #DCE3D6; padding: 22px 20px; width: 170px; font-family: 'Caveat', cursive; font-size: 28px; line-height: 1.1; box-shadow: 0 2px 0 rgba(73,58,56,0.12); opacity: {{ q2.op }}; transform: rotate(4deg) {{ q2.tf }}; transition: opacity .5s ease 1.1s, transform .5s ease 1.1s">"¿no se ponen negros?"</span>
+<span style="position: absolute; top: 240px; left: 14%; background: #E7B5BE; padding: 22px 20px; width: 180px; font-family: 'Caveat', cursive; font-size: 28px; line-height: 1.1; box-shadow: 0 2px 0 rgba(73,58,56,0.12); opacity: {{ q3.op }}; transform: rotate(-2deg) {{ q3.tf }}; transition: opacity .5s ease 1.5s, transform .5s ease 1.5s">"se ven caros… ¿o no?"</span>
+<span style="position: absolute; bottom: -20px; right: 8%; background: #493A38; color: #FAF5EF; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 600; opacity: {{ n4.op }}; transform: rotate(8deg); transition: opacity .5s ease 2.8s">¡aquí estaba! ✦</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section style="max-width: 1280px; margin: 0 auto; padding: 112px 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 4.6vw, 58px)">Así le hacemos</h2>
+<span style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #A8472A">Miramos · preguntamos · probamos · compartimos</span>
+</div>
+<ol style="margin: 52px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1.5px solid #493A38">
+<li style="padding: 26px 24px 0 0"><span style="font-family: 'Fraunces', serif; font-size: 42px; font-weight: 300; color: #C4593A">01</span><h3 style="margin: 8px 0 6px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 25px">Platicamos</h3><p style="margin: 0; font-size: 15px; color: #6E5E5B">Nos cuentas qué quieres saber de tus clientas.</p></li>
+<li style="padding: 26px 24px 0 0"><span style="font-family: 'Fraunces', serif; font-size: 42px; font-weight: 300; color: #C4593A">02</span><h3 style="margin: 8px 0 6px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 25px">Armamos la sesión</h3><p style="margin: 0; font-size: 15px; color: #6E5E5B">Invitamos a mujeres que se parecen a tu clienta ideal.</p></li>
+<li style="padding: 26px 24px 0 0"><span style="font-family: 'Fraunces', serif; font-size: 42px; font-weight: 300; color: #C4593A">03</span><h3 style="margin: 8px 0 6px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 25px">Prueban tu marca</h3><p style="margin: 0; font-size: 15px; color: #6E5E5B">La ven, la tocan, la prueban y platican con nosotras.</p></li>
+<li style="padding: 26px 24px 0 0"><span style="font-family: 'Fraunces', serif; font-size: 42px; font-weight: 300; color: #C4593A">04</span><h3 style="margin: 8px 0 6px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 25px">Observamos todo</h3><p style="margin: 0; font-size: 15px; color: #6E5E5B">Lo que dicen y también lo que no dicen.</p></li>
+<li style="padding: 26px 24px 0 0"><span style="font-family: 'Fraunces', serif; font-size: 42px; font-weight: 300; color: #C4593A">05</span><h3 style="margin: 8px 0 6px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 25px">Te contamos</h3><p style="margin: 0; font-size: 15px; color: #6E5E5B">Lo que descubrimos y qué te recomendamos cambiar.</p></li>
+</ol>
+</section>
+
+<!-- DÓNDE LO HACEMOS -->
+<section id="donde" style="background: #FFFFFF; border-top: 1px solid #E9E1D6; border-bottom: 1px solid #E9E1D6">
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 400px; min-width: 0">
+<span style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #A8472A">Dónde lo hacemos</span>
+<h2 style="margin: 18px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.04">En nuestro estudio en Hermosillo… <em style="color: #C4593A">o donde estén tus clientas.</em></h2>
+<p style="margin: 20px 0 0; font-size: 18px; max-width: 520px">Tenemos un espacio físico, hecho para que la gente conozca y pruebe marcas con calma. Y si tus clientas están en otra ciudad, nos vamos para allá.</p>
+<span style="display: inline-block; margin-top: 20px; font-family: 'Caveat', cursive; font-size: 27px; color: #8A3A20; transform: rotate(-2deg)">la libreta viaja con nosotras ✦</span>
+</div>
+<div style="flex: 1 1 440px; min-width: 0">
+<svg viewBox="0 0 520 300" width="100%" role="img" aria-label="Mapa ilustrado: desde nuestro estudio en Hermosillo salen caminos hacia tu ciudad, tu tienda y tu evento" style="display: block; max-height: 320px">
+<path class="route" d="M110 190 C 200 120, 300 70, 420 72" fill="none" stroke="#C4593A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 9"></path>
+<path class="route" d="M110 190 C 230 200, 330 160, 440 168" fill="none" stroke="#C4593A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 9"></path>
+<path class="route" d="M110 190 C 200 260, 290 270, 380 256" fill="none" stroke="#C4593A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 9"></path>
+<circle cx="110" cy="190" r="26" fill="#F6D7C5"></circle><circle cx="110" cy="190" r="12" fill="#493A38"></circle>
+<text x="110" y="240" text-anchor="middle" font-family="Fraunces, serif" font-size="18" fill="#493A38">Hermosillo</text>
+<text x="110" y="260" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="12" fill="#6E5E5B">nuestro estudio</text>
+<circle cx="420" cy="72" r="9" fill="#EFAD83" stroke="#493A38" stroke-width="2"></circle><text x="420" y="50" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#493A38">tu ciudad</text>
+<circle cx="440" cy="168" r="9" fill="#E7B5BE" stroke="#493A38" stroke-width="2"></circle><text x="440" y="146" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#493A38">tu tienda</text>
+<circle cx="380" cy="256" r="9" fill="#DCE3D6" stroke="#493A38" stroke-width="2"></circle><text x="380" y="290" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#493A38">tu evento</text>
+</svg>
+</div>
+</div>
+<div style="margin-top: 52px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div class="tilt" style="background: #493A38; color: #FAF5EF; border-radius: 10px; padding: 28px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #F6D7C5">Aquí</span>
+<h3 style="margin: 10px 0 8px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 25px">En nuestro estudio</h3>
+<p style="margin: 0; font-size: 15px; color: #E9E1D6">Blvd. Morelos 245-2, local 2, Hermosillo. Un espacio listo para que tus clientas vean, toquen, prueben y platiquen.</p>
+</div>
+<div class="tilt" style="background: #F6D7C5; border-radius: 10px; padding: 28px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8A3A20">Allá</span>
+<h3 style="margin: 10px 0 8px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 25px">En tu ciudad</h3>
+<p style="margin: 0; font-size: 15px">Llevamos la sesión a donde están tus clientas: invitamos a mujeres de ahí y armamos el espacio.</p>
+</div>
+<div class="tilt" style="background: #E7B5BE; border-radius: 10px; padding: 28px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #7A3349">Adentro</span>
+<h3 style="margin: 10px 0 8px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 25px">En tu tienda</h3>
+<p style="margin: 0; font-size: 15px">Observamos cómo se mueve y decide la gente dentro de tu tienda o tu punto de venta.</p>
+</div>
+<div class="tilt" style="background: #DCE3D6; border-radius: 10px; padding: 28px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #3F5238">En vivo</span>
+<h3 style="margin: 10px 0 8px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 25px">Como una experiencia</h3>
+<p style="margin: 0; font-size: 15px">Un evento donde la gente vive tu marca en persona, aquí o allá.</p>
+</div>
+</div>
+<p style="margin: 28px 0 0; font-size: 15px; color: #5C4D4A">¿Tu marca está fuera de Hermosillo? <a href="/para-marcas/#platiquemos" style="font-weight: 600">Platiquemos</a> y armamos la propuesta según tu ciudad.</p>
+</div>
+</section>
+
+<!-- EXPERIENCIAS -->
+<section id="experiencias" style="background: #493A38; color: #FAF5EF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px">
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 4.6vw, 58px); max-width: 720px">Formas de vivir ENTRE</h2>
+<p style="margin: 16px 0 0; color: #E9E1D6; max-width: 560px">Para marcas que quieren conocerse mejor, y para mujeres a las que les gusta descubrir.</p>
+<div style="margin-top: 52px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div class="card" style="background: #EFAD83; color: #493A38; border-radius: 8px; padding: 26px; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .2s">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">Ahora · fin de año 2026</span>
+<div><h3 style="margin: 0 0 8px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 26px; line-height: 1.1">Del otro lado de la sábana</h3><p style="margin: 0; font-size: 15px">Una temporada para descubrir varias marcas nuevas de aquí.</p><a href="/del-otro-lado/" style="display: inline-block; margin-top: 14px; font-weight: 600; font-size: 15px">Corre la sábana →</a></div>
+</div>
+<div class="card" style="background: #F6D7C5; color: #493A38; border-radius: 8px; padding: 26px; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .2s">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">Sesiones</span>
+<div><h3 style="margin: 0 0 8px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 26px; line-height: 1.1">Probar y platicar</h3><p style="margin: 0; font-size: 15px">Pruebas una marca, platicamos y tu opinión llega directo a quien la hace.</p></div>
+</div>
+<div class="card" style="background: #E7B5BE; color: #493A38; border-radius: 8px; padding: 26px; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .2s">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">Marcas por dentro</span>
+<div><h3 style="margin: 0 0 8px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 26px; line-height: 1.1">Quién la hace y por qué</h3><p style="margin: 0; font-size: 15px">Conoces la historia detrás de una marca, en persona.</p></div>
+</div>
+<div class="card" style="background: #DCE3D6; color: #493A38; border-radius: 8px; padding: 26px; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .2s">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">ENTRE Clubs</span>
+<div><h3 style="margin: 0 0 8px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 26px; line-height: 1.1">Convivir y descubrir</h3><p style="margin: 0; font-size: 15px">Reuniones para platicar con otras mujeres que miran como tú.</p></div>
+</div>
+<div class="card" style="background: #E9E1D6; color: #493A38; border-radius: 8px; padding: 26px; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .2s">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">En tienda</span>
+<div><h3 style="margin: 0 0 8px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 26px; line-height: 1.1">Lo que te atrapa</h3><p style="margin: 0; font-size: 15px">Cómo se mueve y decide la gente dentro de una tienda.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- QUIÉNES SOMOS -->
+<section id="historia" style="background: #E9E1D6">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div class="tilt" style="flex: 1 1 380px; min-width: 0; height: 460px; position: relative; border-radius: 8px; overflow: hidden; background: #DCE3D6">
+<img src="/assets/equipo-cafe.jpg" alt="Tres cafés sobre una mesa blanca con flores secas y los nombres Isabela, Alejandra y Migdalia escritos a mano, junto a una agenda con pendientes del equipo" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; opacity: 0.93">
+<span style="position: absolute; left: 18px; bottom: 18px; transform: rotate(-3deg); background: #FAF5EF; padding: 8px 14px; border-radius: 4px; font-family: 'Caveat', cursive; font-size: 24px; color: #8A3A20">un café, libreta en mano y mil ideas</span>
+</div>
+<div style="flex: 1.2 1 440px; min-width: 0; position: relative">
+<span style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A3A20">Quiénes somos</span>
+<h2 style="margin: 18px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 4.6vw, 54px); line-height: 1.05">Somos de aquí: mexas, sonorenses y hermosillenses.</h2>
+<p style="margin: 22px 0 0; color: #5C4D4A; max-width: 560px">Muchas marcas de aquí tienen buen producto, pero no saben bien qué piensa la gente cuando lo ve, lo prueba o lo compara con algo de fuera. Hicimos ENTRE para eso: un lugar en Hermosillo donde las marcas y las mujeres que las eligen por fin se encuentran.</p>
+<p style="margin: 14px 0 0; color: #5C4D4A; max-width: 560px">Trabajamos con marcas mexicanas y de habla hispana, en nuestro idioma y a nuestra manera.</p>
+<a href="/conocenos/" style="margin-top: 28px; display: inline-flex; text-decoration: none; background: #493A38; color: #FAF5EF; padding: 16px 28px; border-radius: 999px; font-weight: 500">Conoce más de ENTRE →</a>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: #2E2422; color: #E9E1D6">
+<div style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between">
+<div style="flex: 1 1 320px">
+<img src="/assets/entre-logo-ivory.png" alt="ENTRE studio" style="height: 40px; width: auto; display: block">
+<p style="margin: 20px 0 0; font-family: 'Fraunces', serif; font-style: italic; font-size: 22px; color: #F6D7C5">Hay algo detrás de cada elección.</p>
+</div>
+<div style="flex: 0 1 240px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #B8AAA4">Platiquemos</span>
+<a href="mailto:todo.entrelab@gmail.com" style="color: #FAF5EF">todo.entrelab@gmail.com</a>
+<a href="https://instagram.com/entre_world" style="color: #FAF5EF">Instagram @entre_world</a>
+<span>Blvd. Morelos 245-2, local 2<br>Hermosillo, Sonora</span>
+</div>
+<div style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #B8AAA4">Tu espacio</span>
+<a href="/entrar/" style="color: #FAF5EF">Equipo</a>
+<a href="/entrar/" style="color: #FAF5EF">Marcas</a>
+<a href="/entrar/" style="color: #FAF5EF">Comunidad</a>
+</div>
+</div>
+<div style="margin-top: 64px; padding-top: 24px; border-top: 1px solid #4A3D3A; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 13px; color: #B8AAA4">
+<span>© 2026 ENTRE · Hecho en Hermosillo, Sonora</span>
+<a href="/privacidad/" style="color: #B8AAA4">Aviso de privacidad</a>
+</div>
+</div>
+</footer>
+</div>
+</template>
+<script src="/dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { open: false, seen: false,
+      stickers: [
+        { id: 'a', text: 'marcas de aquí ✦', x: 52, y: -26, rot: '-6deg', bg: '#FAF5EF', font: "'Instrument Sans', sans-serif", size: '14px' },
+        { id: 'b', text: '¿por qué ese y no otro?', x: 3, y: 360, rot: '4deg', bg: '#F6D7C5', font: "'Caveat', cursive", size: '24px' },
+        { id: 'c', text: 'hecho en Sonora', x: 80, y: 340, rot: '8deg', bg: '#DCE3D6', font: "'Instrument Sans', sans-serif", size: '14px' }
+      ] };
+    this.setStrip = (el) => { this.strip = el; };
+    this.setCloth = (el) => { this.cloth = el; };
+    this.setNote = (el) => { this.noteEl = el; };
+  }
+  componentDidMount() {
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduce || !('IntersectionObserver' in window) || !this.noteEl) { this.setState({ seen: true }); return; }
+    this.io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { this.setState({ seen: true }); this.io.disconnect(); }
+    }, { threshold: 0.2 });
+    this.io.observe(this.noteEl);
+  }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); if (this.stopDrag) this.stopDrag(); }
+  dragStart(s, e) {
+    if (!this.strip) return;
+    e.preventDefault();
+    const r = this.strip.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY, ox = s.x * r.width / 100, oy = s.y;
+    const move = (ev) => {
+      const nx = Math.max(0, Math.min(92, (ox + ev.clientX - sx) / r.width * 100));
+      const ny = oy + ev.clientY - sy;
+      this.setState({ stickers: this.state.stickers.map((t) => (t.id === s.id ? { ...t, x: nx, y: ny } : t)) });
+    };
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); this.stopDrag = null; };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    this.stopDrag = up;
+  }
+  renderVals() {
+    const seen = this.state.seen;
+    const a = (dy) => ({ op: seen ? 1 : 0, tf: seen ? 'translateY(0)' : 'translateY(' + dy + 'px)' });
+    const q = () => ({ op: seen ? 1 : 0, tf: seen ? 'scale(1)' : 'scale(0.6)' });
+    return {
+      setStrip: this.setStrip, setCloth: this.setCloth, setNote: this.setNote,
+      clothTf: this.state.open ? 'translateX(-102%) skewX(-6deg)' : 'translateX(0)',
+      clothLabel: this.state.open ? 'Vuelve a taparla' : 'Corre la sábana',
+      toggleCloth: () => this.setState({ open: !this.state.open }),
+      moveCloth: (e) => {
+        if (!this.cloth || e.pointerType === 'touch') return;
+        const r = this.cloth.getBoundingClientRect();
+        this.cloth.style.setProperty('--x', (e.clientX - r.left) + 'px');
+        this.cloth.style.setProperty('--y', (e.clientY - r.top) + 'px');
+      },
+      leaveCloth: () => { if (this.cloth) { this.cloth.style.setProperty('--x', '-500px'); this.cloth.style.setProperty('--y', '-500px'); } },
+      stickers: this.state.stickers.map((s) => ({ ...s, left: s.x + '%', top: s.y + 'px', down: (e) => this.dragStart(s, e) })),
+      n1: a(18), n2: a(18), n3: a(18), n4: a(18), q1: q(), q2: q(), q3: q(),
+      dash: seen ? 0 : 640, dashOval: seen ? 0 : 1500
+    };
+  }
+}
+
+DCMount(Component);
+</script>
+</body>
+</html>

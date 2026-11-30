@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENTRE — Acceso</title>
+<meta name="description" content="ENTRE · Consumer Experience Studio en Hermosillo. Marcas de aquí y las mujeres que las eligen.">
+<link rel="icon" href="/assets/entre-logo.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Caveat:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF5EF}
+a{color:#493A38}a:hover{color:#A8472A}
+.space:hover{transform:translateY(-3px)}
+input:focus{outline:2px solid #C4593A;outline-offset:1px}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #FAF5EF; color: #493A38; font-family: 'Instrument Sans', system-ui, sans-serif; display: flex; flex-direction: column">
+<header style="padding: 22px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<a href="/" aria-label="ENTRE studio, inicio" style="display: flex"><img src="/assets/entre-logo.png" alt="ENTRE studio" style="height: 34px; width: auto; display: block"></a>
+<a href="/" style="font-size: 14px; color: #6E5E5B">← Volver al sitio</a>
+</header>
+
+<main style="flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 32px 32px 64px; box-sizing: border-box">
+<sc-if value="{{ isChoosing }}" hint-placeholder-val="{{ true }}">
+<div style="text-align: center; max-width: 720px; margin: 24px auto 0">
+<span style="font-family: 'Caveat', cursive; font-size: 28px; color: #A8472A">¡qué gusto verte!</span>
+<h1 style="margin: 4px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(44px, 6vw, 76px); line-height: 1">Bienvenida a tu espacio en <em style="color: #C4593A">ENTRE</em>.</h1>
+<p style="margin: 20px 0 0; color: #6E5E5B">¿A cuál vienes hoy?</p>
+</div>
+<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<sc-for list="{{ spaces }}" as="s" hint-placeholder-count="3">
+<button class="space" type="button" onClick="{{ s.pick }}" style="text-align: left; cursor: pointer; border: none; border-radius: 8px; padding: 32px; min-height: 340px; display: flex; flex-direction: column; justify-content: space-between; font: inherit; color: #493A38; transition: transform .2s; background: {{ s.bg }}">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em">{{ s.label }}</span>
+<span>
+<span style="display: block; font-family: 'Fraunces', serif; font-weight: 300; font-size: 40px; line-height: 1.05">{{ s.title }}</span>
+<span style="display: block; margin-top: 12px; font-size: 15px; line-height: 1.5">{{ s.desc }}</span>
+<span style="display: inline-flex; margin-top: 24px; font-size: 14px; font-weight: 600; border-bottom: 1.5px solid #493A38; padding-bottom: 2px">Entrar →</span>
+</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 40px 0 0; text-align: center; font-size: 14px; color: #6E5E5B">¿Recibiste una invitación? Ábrela desde tu correo para crear tu acceso.</p>
+</sc-if>
+
+<sc-if value="{{ isForm }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch; margin-top: 16px">
+<div style="flex: 1 1 380px; min-height: 480px; border-radius: 8px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; background: {{ cur.bg }}">
+<button type="button" onClick="{{ back }}" style="align-self: flex-start; background: rgba(250,245,239,0.7); border: none; border-radius: 999px; padding: 10px 16px; font: inherit; font-size: 14px; cursor: pointer; color: #493A38">← Cambiar de espacio</button>
+<div>
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em">{{ cur.label }}</span>
+<p style="margin: 12px 0 0; font-family: 'Fraunces', serif; font-weight: 300; font-size: 52px; line-height: 1">{{ cur.title }}</p>
+<p style="margin: 14px 0 0; font-size: 16px; max-width: 360px">{{ cur.desc }}</p>
+</div>
+</div>
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; justify-content: center; max-width: 460px">
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+<h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 400; font-size: 36px">Inicia sesión</h2>
+<form onSubmit="{{ submit }}" style="margin-top: 28px; display: flex; flex-direction: column; gap: 18px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Correo electrónico
+<input type="email" required="required" autocomplete="email" placeholder="tu@correo.com" style="font: inherit; font-size: 16px; padding: 14px 16px; border: 1.5px solid #D9CFC3; border-radius: 6px; background: #FFFFFF; color: #493A38">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Contraseña
+<input type="password" required="required" autocomplete="current-password" style="font: inherit; font-size: 16px; padding: 14px 16px; border: 1.5px solid #D9CFC3; border-radius: 6px; background: #FFFFFF; color: #493A38">
+</label>
+<button type="button" onClick="{{ toRecover }}" style="align-self: flex-end; background: none; border: none; padding: 4px 0; font: inherit; font-size: 14px; color: #A8472A; text-decoration: underline; cursor: pointer">¿Olvidaste tu contraseña?</button>
+<button type="submit" style="background: #493A38; color: #FAF5EF; border: none; border-radius: 999px; padding: 16px; font: inherit; font-weight: 500; font-size: 16px; cursor: pointer">Entrar a mi espacio</button>
+</form>
+</sc-if>
+<sc-if value="{{ isRecover }}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 400; font-size: 36px">Recupera tu acceso</h2>
+<p style="margin: 12px 0 0; color: #6E5E5B; font-size: 15px">Te enviaremos un enlace a tu correo para crear una nueva contraseña.</p>
+<form onSubmit="{{ submit }}" style="margin-top: 24px; display: flex; flex-direction: column; gap: 18px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Correo electrónico
+<input type="email" required="required" autocomplete="email" placeholder="tu@correo.com" style="font: inherit; font-size: 16px; padding: 14px 16px; border: 1.5px solid #D9CFC3; border-radius: 6px; background: #FFFFFF; color: #493A38">
+</label>
+<button type="submit" style="background: #493A38; color: #FAF5EF; border: none; border-radius: 999px; padding: 16px; font: inherit; font-weight: 500; font-size: 16px; cursor: pointer">Enviar enlace</button>
+<button type="button" onClick="{{ toLogin }}" style="background: none; border: none; font: inherit; font-size: 14px; color: #6E5E5B; text-decoration: underline; cursor: pointer">Volver a iniciar sesión</button>
+</form>
+</sc-if>
+<sc-if value="{{ showNote }}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 20px 0 0; padding: 14px 16px; border: 1.5px dashed #C4593A; border-radius: 6px; font-size: 14px; background: #FFFFFF">Prototipo de diseño: el acceso real se conecta en la siguiente etapa.</p>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</main>
+</div>
+</template>
+<script src="/dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { space: null, mode: 'login', note: false }; }
+  renderVals() {
+    const defs = [
+      { id: 'team', label: 'EQUIPO', title: 'Tras bambalinas.', desc: 'Para quienes organizamos, investigamos, creamos y coordinamos ENTRE.', bg: '#EFAD83' },
+      { id: 'brands', label: 'MARCAS', title: 'El espacio de tu marca.', desc: 'Sigue tu proyecto, tus sesiones y lo que descubrimos.', bg: '#F6D7C5' },
+      { id: 'explorers', label: 'COMUNIDAD', title: 'Tu lugar en ENTRE.', desc: 'Tus invitaciones, tus marcas probadas y tu perfil.', bg: '#E7B5BE' }
+    ];
+    const spaces = defs.map((d) => ({ ...d, pick: () => this.setState({ space: d.id, mode: 'login', note: false }) }));
+    const cur = spaces.find((s) => s.id === this.state.space) || spaces[0];
+    return {
+      spaces, cur,
+      isChoosing: !this.state.space,
+      isForm: !!this.state.space,
+      isLogin: this.state.mode === 'login',
+      isRecover: this.state.mode === 'recover',
+      showNote: this.state.note,
+      back: () => this.setState({ space: null, note: false }),
+      toRecover: () => this.setState({ mode: 'recover', note: false }),
+      toLogin: () => this.setState({ mode: 'login', note: false }),
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ note: true }); }
+    };
+  }
+}
+
+DCMount(Component);
+</script>
+</body>
+</html>
