@@ -93,7 +93,7 @@ const day=(d)=>{if(!d)return '';const x=new Date(String(d).length<=10?d+'T12:00:
 const PAQ={emerging:'Emerging',established:'Established',expanding:'Expanding',medida:'A la medida',otro:''};
 const MOD={directa:'Venta directa',entre:'Venta a través de ENTRE',ambas:'Venta directa y a través de ENTRE',exhibicion:'Solo exhibición'};
 
-const S={session:null,brands:[],brand:null,items:[],chan:null,seenKey:''};
+const S={session:null,brands:[],names:{},brand:null,items:[],chan:null,seenKey:'',preview:false};
 
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
 
@@ -125,11 +125,13 @@ function viewNoAccess(){
 async function loadBrands(){
   const r=await sb.from('brand_access').select('brand_id').eq('email',S.session.user.email.toLowerCase());
   S.brands=(r.data||[]).map(x=>x.brand_id);
+  if(!S.brands.length){const a=await sb.rpc('is_admin');if(a.data===true){S.preview=true;
+    const b=await sb.from('brands').select('id,data');(b.data||[]).sort((x,y)=>String(x.data&&x.data.name).localeCompare(String(y.data&&y.data.name))).forEach(x=>{S.brands.push(x.id);S.names[x.id]=(x.data&&x.data.name)||x.id;});}}
 }
 async function loadItems(){
   const r=await sb.from('brand_items').select('*').eq('brand_id',S.brand);
   if(r.error){toast('No se pudo cargar la información.');return;}
-  S.items=r.data||[];render();
+  S.items=(r.data||[]).filter(i=>i.visible!==false);render();
 }
 function subscribe(){
   if(S.chan)sb.removeChannel(S.chan);
@@ -158,8 +160,8 @@ function render(){
   const sum=(a,k)=>a.reduce((s,x)=>s+num(x[k]),0);
   const vieron=sum(act,'vieron'),probaron=sum(act,'probaron'),preguntaron=sum(act,'preguntaron');
   const piezas=sum(ventas,'piezas'),vendido=sum(ventas,'monto');
-  const com=num(t.comision);const aLiquidar=vendido*(1-com/100);const liquidado=sum(liqs.filter(l=>l.estado==='pagado'),'monto');
-  const pendiente=sum(cargos.filter(c=>c.estado!=='pagado'),'monto');
+  const com=num(t.comision);const aLiquidar=vendido*(1-com/100);const liquidado=sum(liqs.filter(l=>l.pago==='pagado'),'monto');
+  const pendiente=sum(cargos.filter(c=>c.pago!=='pagado'),'monto');
   // mensajes nuevos de ENTRE
   const lastSeen=+(localStorage.getItem(S.seenKey)||0);const nuevos=msgs.filter(m=>m.de==='entre'&&(m.at||0)>lastSeen).length;
 
@@ -169,11 +171,12 @@ function render(){
 <header class="top"><div class="wrap">
   <a href="/" aria-label="ENTRE studio, inicio"><img src="/assets/entre-logo.png" alt="ENTRE studio"></a>
   <nav class="sec" aria-label="Secciones">${links.map(([id,l])=>`<a href="#${id}">${l}${id==='mensajes'&&nuevos?'<span class="dot" aria-label="mensajes nuevos"></span>':''}</a>`).join('')}</nav>
-  ${S.brands.length>1?`<select id="bsel" aria-label="Cambiar de marca" style="width:auto;padding:8px 10px;font-size:14px">${S.brands.map(b=>`<option value="${esc(b)}"${b===S.brand?' selected':''}>${esc(b===S.brand?marca:b)}</option>`).join('')}</select>`:''}
+  ${S.brands.length>1?`<select id="bsel" aria-label="Cambiar de marca" style="width:auto;padding:8px 10px;font-size:14px">${S.brands.map(b=>`<option value="${esc(b)}"${b===S.brand?' selected':''}>${esc(S.names[b]||(b===S.brand?marca:'Otra marca'))}</option>`).join('')}</select>`:''}
   <button class="btn sm" id="out">Salir</button>
 </div></header>
 
 <main>
+${S.preview?`<div style="background:var(--ink);color:var(--paper);font-size:14px;padding:10px 0"><div class="wrap">Vista previa: así ve su portal ${esc(marca)}. Solo aparece lo que ya aprobaste. Para publicar o responder, usa Backstage.</div></div>`:''}
 <section id="resumen"><div class="wrap">
   <span class="hand">hola, ${esc(marca)} ✦</span>
   <h1>Lo que está pasando con tu marca.</h1>
@@ -235,8 +238,8 @@ ${showVentas?`<section id="ventas"><div class="wrap">
 
 <section id="pagos"><div class="wrap">
   <div class="sechead"><div><span class="hand">cuentas claras</span><h2>Pagos</h2><p class="meta">Lo que corresponde a tu temporada y lo que ya está pagado. Los montos incluyen IVA.</p></div>${pendiente?`<span class="chip warn" style="font-size:14px;padding:8px 14px">Pendiente: ${money(pendiente)}</span>`:''}</div>
-  <div class="card scroll">${cargos.length?`<table><thead><tr><th>Concepto</th><th>Fecha límite</th><th class="n">Monto</th><th>Estado</th></tr></thead><tbody>${cargos.map(c=>`<tr><td>${esc(c.concepto)}</td><td>${esc(day(c.vence))||'—'}</td><td class="n">${money(c.monto)}</td><td><span class="chip ${c.estado==='pagado'?'ok':'warn'}">${c.estado==='pagado'?'Pagado'+(c.pagadoEl?' · '+esc(day(c.pagadoEl)):''):'Pendiente'}</span></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Aún no hay pagos registrados para tu temporada.</p>'}</div>
-  ${liqs.length?`<div class="card scroll" style="margin-top:16px"><h3 style="margin-bottom:10px">Lo que ENTRE te ha pagado por ventas</h3><table><thead><tr><th>Concepto</th><th>Fecha</th><th class="n">Monto</th><th>Estado</th></tr></thead><tbody>${liqs.map(l=>`<tr><td>${esc(l.concepto)}</td><td>${esc(day(l.fecha))}</td><td class="n">${money(l.monto)}</td><td><span class="chip ${l.estado==='pagado'?'ok':'warn'}">${l.estado==='pagado'?'Pagado':'En proceso'}</span></td></tr>`).join('')}</tbody></table></div>`:''}
+  <div class="card scroll">${cargos.length?`<table><thead><tr><th>Concepto</th><th>Fecha límite</th><th class="n">Monto</th><th>Estado</th></tr></thead><tbody>${cargos.map(c=>`<tr><td>${esc(c.concepto)}</td><td>${esc(day(c.vence))||'—'}</td><td class="n">${money(c.monto)}</td><td><span class="chip ${c.pago==='pagado'?'ok':'warn'}">${c.pago==='pagado'?'Pagado'+(c.pagadoEl?' · '+esc(day(c.pagadoEl)):''):'Pendiente'}</span></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Aún no hay pagos registrados para tu temporada.</p>'}</div>
+  ${liqs.length?`<div class="card scroll" style="margin-top:16px"><h3 style="margin-bottom:10px">Lo que ENTRE te ha pagado por ventas</h3><table><thead><tr><th>Concepto</th><th>Fecha</th><th class="n">Monto</th><th>Estado</th></tr></thead><tbody>${liqs.map(l=>`<tr><td>${esc(l.concepto)}</td><td>${esc(day(l.fecha))}</td><td class="n">${money(l.monto)}</td><td><span class="chip ${l.pago==='pagado'?'ok':'warn'}">${l.pago==='pagado'?'Pagado':'En proceso'}</span></td></tr>`).join('')}</tbody></table></div>`:''}
 </div></section>
 
 <section id="documentos"><div class="wrap">
@@ -248,7 +251,7 @@ ${showVentas?`<section id="ventas"><div class="wrap">
   <div class="sechead"><div><span class="hand">platiquemos</span><h2>Mensajes</h2><p class="meta">Escríbenos aquí lo que necesites; el equipo de ENTRE te responde en este mismo espacio.</p></div></div>
   <div class="card">
     <div class="msgs" id="msgs">${msgs.length?msgs.map(m=>`<div class="msg ${m.de==='marca'?'marca':'entre'}">${esc(m.texto)}<small>${m.de==='marca'?esc(m.autor||'Tú'):esc(m.autor||'ENTRE')} · ${m.at?new Date(m.at).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</small></div>`).join(''):'<p class="empty">Todavía no hay mensajes. ¿Tienes alguna duda? Escríbenos.</p>'}</div>
-    <form id="mf" style="display:flex;gap:10px;margin-top:16px;align-items:flex-end"><label style="flex:1"><span class="meta" style="display:block;margin-bottom:6px">Tu mensaje</span><textarea name="t" rows="2" required placeholder="Escribe aquí…"></textarea></label><button class="btn solid" style="padding:14px 22px">Enviar</button></form>
+    ${S.preview?'<p class="meta" style="margin:16px 0 0">En vista previa no se envían mensajes. Responde desde Backstage → Marcas → Mensajes.</p>':''}<form id="mf" style="display:${S.preview?'none':'flex'};gap:10px;margin-top:16px;align-items:flex-end"><label style="flex:1"><span class="meta" style="display:block;margin-bottom:6px">Tu mensaje</span><textarea name="t" rows="2" required placeholder="Escribe aquí…"></textarea></label><button class="btn solid" style="padding:14px 22px">Enviar</button></form>
   </div>
 </div></section>
 </main>
@@ -259,7 +262,7 @@ ${showVentas?`<section id="ventas"><div class="wrap">
   const sel=$('#bsel');if(sel)sel.onchange=()=>openBrand(sel.value);
   document.querySelectorAll('[data-file]').forEach(b=>b.onclick=()=>openFile(b.dataset.file));
   const box=$('#msgs');if(box)box.scrollTop=box.scrollHeight;
-  $('#mf').addEventListener('submit',sendMsg);
+  $('#mf').addEventListener('submit',sendMsg);if(S.preview)return;
   if(location.hash==='#mensajes')markSeen(msgs);
   watchMsgs(msgs);
 }
@@ -274,14 +277,15 @@ async function sendMsg(e){e.preventDefault();const f=e.target;const t=f.t.value.
   const r=await sb.from('brand_items').insert({id,brand_id:S.brand,kind:'mensaje',visible:true,data:{de:'marca',autor:S.session.user.email,texto:t,at:Date.now()}});
   b.disabled=false;if(r.error){toast('No se pudo enviar. Intenta de nuevo.');return;}f.reset();await loadItems();location.hash='mensajes';}
 
-async function openBrand(id){S.brand=id;S.seenKey='entre-msg-seen-'+id;localStorage.setItem('entre-brand',id);await loadItems();subscribe();}
+async function openBrand(id){S.brand=id;S.seenKey=(S.preview?'prev-':'')+'entre-msg-seen-'+id;localStorage.setItem('entre-brand',id);await loadItems();subscribe();}
 
 async function start(){
   const {data}=await sb.auth.getSession();S.session=data.session;
   if(!S.session)return viewLogin();
   await loadBrands();
   if(!S.brands.length)return viewNoAccess();
-  const pref=localStorage.getItem('entre-brand');
+  const ver=new URLSearchParams(location.search).get('ver');
+  const pref=(ver&&S.brands.includes(ver))?ver:localStorage.getItem('entre-brand');
   await openBrand(S.brands.includes(pref)?pref:S.brands[0]);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.brand)loadItems();});
 }
