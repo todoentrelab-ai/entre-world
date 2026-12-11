@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tu marca en ENTRE</title>
+<link rel="icon" href="/assets/entre-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#493A38;--soft:#6E5E5B;--cream:#F2EBE1;--paper:#FAF5EF;--line:#E9E1D6;--rust:#C4593A;--rust2:#A8472A;--peach:#F6D7C5;--apricot:#EFAD83;--rose:#E7B5BE;--sage:#DCE3D6;--white:#FFFFFF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}a:hover{color:var(--rust2)}
+.serif{font-family:'Fraunces',Georgia,serif;font-weight:300}
+.hand{font-family:'Caveat',cursive;font-size:26px;color:var(--rust2);line-height:1}
+.meta{color:var(--soft);font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(250,245,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+header.top img{height:30px;display:block}
+nav.sec{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.sec::-webkit-scrollbar{display:none}
+nav.sec a{white-space:nowrap;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;color:var(--soft)}
+nav.sec a:hover,nav.sec a.on{background:var(--cream);color:var(--ink)}
+nav.sec a .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rust);margin-left:6px;vertical-align:2px}
+.btn{font:inherit;font-size:14px;font-weight:500;border-radius:999px;padding:10px 18px;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{padding:6px 12px;font-size:13px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.02em;margin:6px 0 0}
+h2{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(30px,3.6vw,42px);line-height:1.05;margin:4px 0 0}
+h3{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:22px;margin:0}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sechead p{margin:10px 0 0;max-width:560px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:24px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.kpi{border-radius:10px;padding:22px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between}
+.kpi b{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:46px;line-height:1}
+.kpi span{font-size:14px}
+.season{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:stretch;margin-top:36px}
+@media(max-width:820px){.season{grid-template-columns:1fr}}
+.bar{height:10px;border-radius:99px;background:var(--cream);overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--rust);border-radius:99px}
+.chip{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--cream)}
+.chip.ok{background:var(--sage)}.chip.warn{background:var(--peach)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.report{display:flex;flex-direction:column;gap:12px}
+.report .body{white-space:pre-wrap}
+.quote{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:19px;line-height:1.4;border-left:3px solid var(--rose);padding:2px 0 2px 14px;margin:10px 0}
+.week{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.week div{background:var(--paper);border-radius:8px;padding:12px;text-align:center}
+.week b{display:block;font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:28px}
+.week span{font-size:12px;color:var(--soft)}
+.empty{color:var(--soft);font-size:15px;padding:8px 0}
+.msgs{display:flex;flex-direction:column;gap:10px;max-height:460px;overflow-y:auto;padding:4px}
+.msg{max-width:78%;padding:12px 16px;border-radius:14px;white-space:pre-wrap}
+.msg.entre{background:var(--cream);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.marca{background:var(--peach);align-self:flex-end;border-bottom-right-radius:4px}
+.msg small{display:block;margin-top:4px;font-size:12px;color:var(--soft)}
+textarea,input,select{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #D9CFC3;border-radius:8px;background:var(--white);color:var(--ink);width:100%}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--peach)}
+.login .card{max-width:460px;width:100%;padding:40px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-size:14px;z-index:50}
+.foot{padding:40px 0;font-size:14px;color:var(--soft)}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="app" aria-live="polite"><div class="login"><p class="meta">Cargando…</p></div></div>
+<script>
+(function(){
+const SB_URL='https://iuzmmnnpcrjwklfinllm.supabase.co';
+const SB_KEY='sb_publishable_9Lnmm6m8JwMckn-mTx5NJw_CMcWATW1';
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}});
+const $=(s)=>document.querySelector(s);
+const esc=(s)=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(v)=>{const n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0;};
+const money=(v)=>num(v).toLocaleString('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0});
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const day=(d)=>{if(!d)return '';const x=new Date(String(d).length<=10?d+'T12:00:00':d);return isNaN(x)?esc(d):x.getDate()+' '+MES[x.getMonth()]+' '+x.getFullYear();};
+const PAQ={emerging:'Emerging',established:'Established',expanding:'Expanding',medida:'A la medida',otro:''};
+const MOD={directa:'Venta directa',entre:'Venta a través de ENTRE',ambas:'Venta directa y a través de ENTRE',exhibicion:'Solo exhibición'};
+
+const S={session:null,brands:[],brand:null,items:[],chan:null,seenKey:''};
+
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
+
+/* ---------- login ---------- */
+function viewLogin(msg){
+  $('#app').innerHTML=`<div class="login"><div class="card">
+  <img src="/assets/entre-logo.png" alt="ENTRE studio" style="height:32px">
+  <p class="hand" style="margin:28px 0 0">el espacio de tu marca</p>
+  <h2 style="margin-top:6px">Entra a tu temporada en ENTRE.</h2>
+  <p class="meta" style="margin:14px 0 0">Escribe el correo que registraste con nosotras. Te mandamos un link para entrar, sin contraseña.</p>
+  <form id="lf" style="margin-top:22px;display:flex;flex-direction:column;gap:12px">
+  <label style="font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:6px">Correo<input type="email" name="email" required autocomplete="email" placeholder="tu@marca.com"></label>
+  <button class="btn solid" style="padding:14px">Mándame el link</button></form>
+  <p id="lo" class="meta" role="status" style="margin:14px 0 0">${esc(msg||'')}</p>
+  <p class="meta" style="margin:26px 0 0"><a href="/">← Volver a entre-world.com</a></p></div></div>`;
+  $('#lf').addEventListener('submit',async(e)=>{e.preventDefault();const em=new FormData(e.target).get('email').trim();const b=e.target.querySelector('button');b.disabled=true;
+    const r=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
+    b.disabled=false;$('#lo').textContent=r.error?('No se pudo enviar el link: '+r.error.message):'Listo. Revisa tu correo (y spam) y abre el link desde este mismo dispositivo.';});
+}
+function viewNoAccess(){
+  $('#app').innerHTML=`<div class="login"><div class="card"><img src="/assets/entre-logo.png" alt="ENTRE studio" style="height:32px">
+  <h2 style="margin-top:28px">Todavía no vemos tu marca aquí.</h2>
+  <p class="meta" style="margin:14px 0 0">Entraste como <b>${esc(S.session.user.email)}</b>, pero ese correo aún no tiene acceso a una marca. Escríbenos a <a href="mailto:todo.entrelab@gmail.com">todo.entrelab@gmail.com</a> y lo activamos.</p>
+  <button class="btn" id="out" style="margin-top:22px">Usar otro correo</button></div></div>`;
+  $('#out').onclick=()=>sb.auth.signOut().then(()=>location.reload());
+}
+
+/* ---------- datos ---------- */
+async function loadBrands(){
+  const r=await sb.from('brand_access').select('brand_id').eq('email',S.session.user.email.toLowerCase());
+  S.brands=(r.data||[]).map(x=>x.brand_id);
+}
+async function loadItems(){
+  const r=await sb.from('brand_items').select('*').eq('brand_id',S.brand);
+  if(r.error){toast('No se pudo cargar la información.');return;}
+  S.items=r.data||[];render();
+}
+function subscribe(){
+  if(S.chan)sb.removeChannel(S.chan);
+  S.chan=sb.channel('marca-'+S.brand).on('postgres_changes',{event:'*',schema:'public',table:'brand_items',filter:'brand_id=eq.'+S.brand},()=>loadItems()).subscribe();
+}
+const of=(k)=>S.items.filter(i=>i.kind===k).map(i=>({id:i.id,created:i.created_at,...i.data}));
+
+/* ---------- vista ---------- */
+function render(){
+  const t=(of('temporada')[0])||{};
+  const marca=t.marca||'tu marca';
+  const reps=of('reporte').sort((a,b)=>String(b.fecha||b.created).localeCompare(String(a.fecha||a.created)));
+  const act=of('actividad').sort((a,b)=>String(b.semana).localeCompare(String(a.semana)));
+  const prods=of('producto');const ventas=of('venta').sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
+  const cargos=of('cargo').sort((a,b)=>String(a.vence||'').localeCompare(String(b.vence||'')));
+  const liqs=of('liquidacion').sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
+  const docs=of('documento');const msgs=of('mensaje').sort((a,b)=>(a.at||0)-(b.at||0));
+  const showVentas=t.modalidad==='entre'||t.modalidad==='ambas'||prods.length||ventas.length;
+
+  // temporada
+  const ini=t.inicio?new Date(t.inicio+'T00:00:00'):null,fin=t.fin?new Date(t.fin+'T23:59:59'):null,now=new Date();
+  let pct=0,quedan=null,estado='';
+  if(ini&&fin&&fin>ini){pct=Math.max(0,Math.min(100,Math.round((now-ini)/(fin-ini)*100)));quedan=Math.max(0,Math.ceil((fin-now)/864e5));
+    estado=now<ini?'Empieza pronto':now>fin?'Temporada terminada':'En el estudio';}
+  // totales
+  const sum=(a,k)=>a.reduce((s,x)=>s+num(x[k]),0);
+  const vieron=sum(act,'vieron'),probaron=sum(act,'probaron'),preguntaron=sum(act,'preguntaron');
+  const piezas=sum(ventas,'piezas'),vendido=sum(ventas,'monto');
+  const com=num(t.comision);const aLiquidar=vendido*(1-com/100);const liquidado=sum(liqs.filter(l=>l.estado==='pagado'),'monto');
+  const pendiente=sum(cargos.filter(c=>c.estado!=='pagado'),'monto');
+  // mensajes nuevos de ENTRE
+  const lastSeen=+(localStorage.getItem(S.seenKey)||0);const nuevos=msgs.filter(m=>m.de==='entre'&&(m.at||0)>lastSeen).length;
+
+  const links=[['resumen','Resumen'],['reportes','Reportes'],['estudio','En el estudio']].concat(showVentas?[['ventas','Ventas']]:[]).concat([['pagos','Pagos'],['documentos','Documentos'],['mensajes','Mensajes']]);
+
+  $('#app').innerHTML=`
+<header class="top"><div class="wrap">
+  <a href="/" aria-label="ENTRE studio, inicio"><img src="/assets/entre-logo.png" alt="ENTRE studio"></a>
+  <nav class="sec" aria-label="Secciones">${links.map(([id,l])=>`<a href="#${id}">${l}${id==='mensajes'&&nuevos?'<span class="dot" aria-label="mensajes nuevos"></span>':''}</a>`).join('')}</nav>
+  ${S.brands.length>1?`<select id="bsel" aria-label="Cambiar de marca" style="width:auto;padding:8px 10px;font-size:14px">${S.brands.map(b=>`<option value="${esc(b)}"${b===S.brand?' selected':''}>${esc(b===S.brand?marca:b)}</option>`).join('')}</select>`:''}
+  <button class="btn sm" id="out">Salir</button>
+</div></header>
+
+<main>
+<section id="resumen"><div class="wrap">
+  <span class="hand">hola, ${esc(marca)} ✦</span>
+  <h1>Lo que está pasando con tu marca.</h1>
+  <div class="season">
+    <div class="card" style="background:var(--peach);border:none">
+      <span class="chip" style="background:rgba(255,255,255,.6)">${esc(estado||'Tu temporada')}</span>
+      <h3 style="margin-top:16px;font-size:30px;font-weight:300">${esc(t.titulo||('Temporada '+(PAQ[t.paquete]||'')).trim())}</h3>
+      <p style="margin:8px 0 0">${t.inicio?esc(day(t.inicio))+' — '+esc(day(t.fin)):'Estamos preparando las fechas de tu temporada.'}</p>
+      ${quedan!==null?`<div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Avance de la temporada"><i style="width:${pct}%"></i></div><p class="meta" style="margin:8px 0 0;color:var(--ink)">${now>fin?'Tu temporada terminó. Pronto recibes tu reporte final.':quedan+(quedan===1?' día':' días')+' por delante · '+pct+'% de tu temporada'}</p>`:''}
+    </div>
+    <div class="card">
+      <p class="meta" style="margin:0">Tu plan</p>
+      <p style="margin:4px 0 14px;font-size:18px">${esc(PAQ[t.paquete]||t.paquete||'Por confirmar')}</p>
+      <p class="meta" style="margin:0">Cómo se vende tu producto</p>
+      <p style="margin:4px 0 14px;font-size:18px">${esc(MOD[t.modalidad]||'Por confirmar')}</p>
+      ${t.nota?`<p class="meta" style="margin:0">Nota de ENTRE</p><p style="margin:4px 0 0;white-space:pre-wrap">${esc(t.nota)}</p>`:''}
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="kpi" style="background:var(--cream)"><b>${vieron}</b><span>personas vieron tu producto</span></div>
+    <div class="kpi" style="background:var(--rose)"><b>${probaron}</b><span>lo probaron o lo tocaron</span></div>
+    ${showVentas?`<div class="kpi" style="background:var(--apricot)"><b>${piezas}</b><span>piezas vendidas en ENTRE</span></div>`:`<div class="kpi" style="background:var(--apricot)"><b>${preguntaron}</b><span>preguntaron por tu marca</span></div>`}
+    <div class="kpi" style="background:var(--sage)"><b>${reps.length}</b><span>${reps.length===1?'reporte':'reportes'} de pistas</span></div>
+  </div>
+</div></section>
+
+<section id="reportes"><div class="wrap">
+  <div class="sechead"><div><span class="hand">lo que descubrimos</span><h2>Reportes</h2><p class="meta">Cada mes te compartimos las pistas que vamos encontrando y, al cerrar tu temporada, el reporte final.</p></div></div>
+  ${reps.length?`<div class="grid g2">${reps.map(r=>`<article class="card report">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><span class="chip ${r.tipo==='final'?'ok':''}">${r.tipo==='final'?'Reporte final':r.tipo==='pistas'?'Pistas del mes':'Reporte'}</span><span class="meta">${esc(day(r.fecha))}</span></div>
+    <h3>${esc(r.titulo||'Reporte')}</h3>
+    ${r.resumen?`<div class="body">${esc(r.resumen)}</div>`:''}
+    ${r.archivo&&r.archivo.path?`<div><button class="btn sm" data-file="${esc(r.archivo.path)}">Abrir ${esc(r.archivo.name||'archivo')} ↗</button></div>`:''}
+  </article>`).join('')}</div>`:`<div class="card"><p class="empty">Tu primer reporte de pistas llega al cumplir tu primer mes en el estudio.</p></div>`}
+</div></section>
+
+<section id="estudio"><div class="wrap">
+  <div class="sechead"><div><span class="hand">semana a semana</span><h2>En el estudio</h2><p class="meta">Lo que pasa con tu producto en ENTRE: cuántas personas lo ven, lo prueban, preguntan por él, y lo que escuchamos.</p></div></div>
+  ${act.length?`<div class="grid g2">${act.map(a=>`<article class="card">
+    <h3>Semana del ${esc(day(a.semana))}</h3>
+    <div class="week"><div><b>${num(a.vieron)}</b><span>vieron</span></div><div><b>${num(a.probaron)}</b><span>probaron</span></div><div><b>${num(a.preguntaron)}</b><span>preguntaron</span></div><div><b>${num(a.compraron)}</b><span>compraron</span></div></div>
+    ${String(a.frases||'').split('\n').map(x=>x.trim()).filter(Boolean).map(q=>`<p class="quote">“${esc(q.replace(/^["“”]+|["“”]+$/g,''))}”</p>`).join('')}
+    ${a.nota?`<p style="margin:10px 0 0;white-space:pre-wrap">${esc(a.nota)}</p>`:''}
+  </article>`).join('')}</div>`:`<div class="card"><p class="empty">Aquí verás la actividad de cada semana en cuanto tu producto esté en el estudio.</p></div>`}
+</div></section>
+
+${showVentas?`<section id="ventas"><div class="wrap">
+  <div class="sechead"><div><span class="hand">lo que se llevaron</span><h2>Ventas e inventario</h2><p class="meta">Las piezas que dejaste con nosotras, cuántas se han vendido y lo que te toca.</p></div></div>
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="kpi" style="background:var(--cream)"><b>${money(vendido)}</b><span>vendido en ENTRE</span></div>
+    <div class="kpi" style="background:var(--peach)"><b>${money(aLiquidar)}</b><span>te corresponde${com?' (después de '+com+'% de comisión)':''}</span></div>
+    <div class="kpi" style="background:var(--sage)"><b>${money(liquidado)}</b><span>ya te pagamos</span></div>
+  </div>
+  <div class="card scroll" style="margin-bottom:16px"><h3 style="margin-bottom:10px">Inventario</h3>
+  ${prods.length?`<table><thead><tr><th>Producto</th><th class="n">Precio</th><th class="n">Dejaste</th><th class="n">Vendidas</th><th class="n">Quedan</th></tr></thead><tbody>${prods.map(p=>{const v=sum(ventas.filter(x=>x.productoId===p.id),'piezas');return `<tr><td>${esc(p.nombre)}</td><td class="n">${money(p.precio)}</td><td class="n">${num(p.entregadas)}</td><td class="n">${v}</td><td class="n">${Math.max(0,num(p.entregadas)-v)}</td></tr>`;}).join('')}</tbody></table>`:'<p class="empty">Aún no registramos el inventario que dejaste.</p>'}</div>
+  <div class="card scroll"><h3 style="margin-bottom:10px">Ventas</h3>
+  ${ventas.length?`<table><thead><tr><th>Fecha</th><th>Producto</th><th class="n">Piezas</th><th class="n">Monto</th></tr></thead><tbody>${ventas.map(v=>{const p=prods.find(x=>x.id===v.productoId);return `<tr><td>${esc(day(v.fecha))}</td><td>${esc(p?p.nombre:(v.producto||'—'))}</td><td class="n">${num(v.piezas)}</td><td class="n">${money(v.monto)}</td></tr>`;}).join('')}</tbody></table>`:'<p class="empty">Todavía no hay ventas registradas.</p>'}</div>
+</div></section>`:''}
+
+<section id="pagos"><div class="wrap">
+  <div class="sechead"><div><span class="hand">cuentas claras</span><h2>Pagos</h2><p class="meta">Lo que corresponde a tu temporada y lo que ya está pagado. Los montos incluyen IVA.</p></div>${pendiente?`<span class="chip warn" style="font-size:14px;padding:8px 14px">Pendiente: ${money(pendiente)}</span>`:''}</div>
+  <div class="card scroll">${cargos.length?`<table><thead><tr><th>Concepto</th><th>Fecha límite</th><th class="n">Monto</th><th>Estado</th></tr></thead><tbody>${cargos.map(c=>`<tr><td>${esc(c.concepto)}</td><td>${esc(day(c.vence))||'—'}</td><td class="n">${money(c.monto)}</td><td><span class="chip ${c.estado==='pagado'?'ok':'warn'}">${c.estado==='pagado'?'Pagado'+(c.pagadoEl?' · '+esc(day(c.pagadoEl)):''):'Pendiente'}</span></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Aún no hay pagos registrados para tu temporada.</p>'}</div>
+  ${liqs.length?`<div class="card scroll" style="margin-top:16px"><h3 style="margin-bottom:10px">Lo que ENTRE te ha pagado por ventas</h3><table><thead><tr><th>Concepto</th><th>Fecha</th><th class="n">Monto</th><th>Estado</th></tr></thead><tbody>${liqs.map(l=>`<tr><td>${esc(l.concepto)}</td><td>${esc(day(l.fecha))}</td><td class="n">${money(l.monto)}</td><td><span class="chip ${l.estado==='pagado'?'ok':'warn'}">${l.estado==='pagado'?'Pagado':'En proceso'}</span></td></tr>`).join('')}</tbody></table></div>`:''}
+</div></section>
+
+<section id="documentos"><div class="wrap">
+  <div class="sechead"><div><span class="hand">a la mano</span><h2>Documentos</h2><p class="meta">Tu contrato y todo lo que hemos compartido contigo.</p></div></div>
+  ${docs.length?`<div class="grid g3">${docs.map(d=>`<div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:140px"><div><h3>${esc(d.titulo||'Documento')}</h3><p class="meta" style="margin:6px 0 0">${esc(day(d.fecha))}</p></div>${d.archivo&&d.archivo.path?`<button class="btn sm" style="align-self:flex-start" data-file="${esc(d.archivo.path)}">Abrir ↗</button>`:''}</div>`).join('')}</div>`:`<div class="card"><p class="empty">Aquí aparecerá tu contrato cuando lo firmemos.</p></div>`}
+</div></section>
+
+<section id="mensajes"><div class="wrap">
+  <div class="sechead"><div><span class="hand">platiquemos</span><h2>Mensajes</h2><p class="meta">Escríbenos aquí lo que necesites; el equipo de ENTRE te responde en este mismo espacio.</p></div></div>
+  <div class="card">
+    <div class="msgs" id="msgs">${msgs.length?msgs.map(m=>`<div class="msg ${m.de==='marca'?'marca':'entre'}">${esc(m.texto)}<small>${m.de==='marca'?esc(m.autor||'Tú'):esc(m.autor||'ENTRE')} · ${m.at?new Date(m.at).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</small></div>`).join(''):'<p class="empty">Todavía no hay mensajes. ¿Tienes alguna duda? Escríbenos.</p>'}</div>
+    <form id="mf" style="display:flex;gap:10px;margin-top:16px;align-items:flex-end"><label style="flex:1"><span class="meta" style="display:block;margin-bottom:6px">Tu mensaje</span><textarea name="t" rows="2" required placeholder="Escribe aquí…"></textarea></label><button class="btn solid" style="padding:14px 22px">Enviar</button></form>
+  </div>
+</div></section>
+</main>
+<div class="foot"><div class="wrap">ENTRE studio · Blvd. Morelos 245-2, Hermosillo · <a href="mailto:todo.entrelab@gmail.com">todo.entrelab@gmail.com</a> · <a href="/privacidad/">Aviso de privacidad</a></div></div>`;
+
+  // eventos
+  $('#out').onclick=()=>sb.auth.signOut().then(()=>location.reload());
+  const sel=$('#bsel');if(sel)sel.onchange=()=>openBrand(sel.value);
+  document.querySelectorAll('[data-file]').forEach(b=>b.onclick=()=>openFile(b.dataset.file));
+  const box=$('#msgs');if(box)box.scrollTop=box.scrollHeight;
+  $('#mf').addEventListener('submit',sendMsg);
+  if(location.hash==='#mensajes')markSeen(msgs);
+  watchMsgs(msgs);
+}
+function markSeen(msgs){const last=msgs.reduce((m,x)=>Math.max(m,x.at||0),0);if(last)localStorage.setItem(S.seenKey,String(last));}
+let msgObs=null;
+function watchMsgs(msgs){if(msgObs)msgObs.disconnect();const sec=$('#mensajes');if(!sec||!('IntersectionObserver' in window))return;
+  msgObs=new IntersectionObserver((en)=>{if(en.some(e=>e.isIntersecting)){markSeen(msgs);const d=document.querySelector('nav.sec a[href="#mensajes"] .dot');if(d)d.remove();}},{threshold:.3});msgObs.observe(sec);}
+async function openFile(path){const w=window.open('','_blank');const r=await sb.storage.from('marcas').createSignedUrl(path,600);
+  if(r.error||!r.data){if(w)w.close();toast('No se pudo abrir el archivo.');return;}if(w)w.location=r.data.signedUrl;else location.href=r.data.signedUrl;}
+async function sendMsg(e){e.preventDefault();const f=e.target;const t=f.t.value.trim();if(!t)return;const b=f.querySelector('button');b.disabled=true;
+  const id='msg-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const r=await sb.from('brand_items').insert({id,brand_id:S.brand,kind:'mensaje',visible:true,data:{de:'marca',autor:S.session.user.email,texto:t,at:Date.now()}});
+  b.disabled=false;if(r.error){toast('No se pudo enviar. Intenta de nuevo.');return;}f.reset();await loadItems();location.hash='mensajes';}
+
+async function openBrand(id){S.brand=id;S.seenKey='entre-msg-seen-'+id;localStorage.setItem('entre-brand',id);await loadItems();subscribe();}
+
+async function start(){
+  const {data}=await sb.auth.getSession();S.session=data.session;
+  if(!S.session)return viewLogin();
+  await loadBrands();
+  if(!S.brands.length)return viewNoAccess();
+  const pref=localStorage.getItem('entre-brand');
+  await openBrand(S.brands.includes(pref)?pref:S.brands[0]);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.brand)loadItems();});
+}
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&!S.session)start();});
+start();
+})();
+</script>
+</body>
+</html>

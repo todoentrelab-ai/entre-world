@@ -237,7 +237,7 @@ const projOptions = (sel)=>'<option value="">Sin proyecto</option>'+S.projects.m
 function renderNav(){
   const mineOpen=S.tasks.filter(t=>involvesMe(t)&&open(t)).length;const nUn=myNotifs().filter(n=>!n.read).length;const mUn=unreadMsgs();
   document.title=((nUn+mUn)?'('+(nUn+mUn)+') ':'')+'ENTRE · Backstage';
-  const badge={hoy:nUn,inbox:mUn,tareas:mineOpen};
+  const badge={hoy:nUn,inbox:mUn,tareas:mineOpen,marcas:(window.pxUnread?window.pxUnread():0)};
   if(gated()||needsSign()){$('#nav').innerHTML='';$('#who').textContent='';return;}
   const adm=ADMIN_VIEWS.filter(([v])=>adminMode()||(v==='marcas'&&may('marcas')&&!S.viewAs));
   const link=([v,l])=>`<a href="#${v}"${S.view===v?' aria-current="page"':''}>${l}${badge[v]?`<span class="n">${badge[v]}</span>`:''}</a>`;
@@ -638,7 +638,7 @@ function viewMarcas(){
   return `<div class="top"><div><span class="hand">con quién estamos platicando</span><h1>Marcas</h1></div><button class="btn solid" data-act="new-brand">+ Agregar marca</button></div>
   <div class="stage">${BST.map(([v,l])=>`<div><b>${S.brands.filter(b=>b.stage===v).length}</b><span class="meta">${esc(l)}</span></div>`).join('')}</div>
   <div class="tools"><input type="search" data-act="bq" value="${esc(S.bq)}" placeholder="Buscar marca, contacto, ciudad…" aria-label="Buscar marca"></div>
-  ${bs.length?`<div class="card scroll"><table class="list stack"><thead><tr><th>Marca</th><th>Contacto</th><th>Categoría</th><th>Ciudad</th><th>Etapa</th><th>Proyectos</th></tr></thead><tbody>${bs.map(b=>`<tr><td><button class="link" style="text-decoration:none;color:inherit;font-weight:600;text-align:left" data-act="open-brand" data-id="${esc(b.id)}">${esc(b.name)}</button></td><td>${esc(b.contact||'—')}${b.email?`<br><span class="meta">${esc(b.email)}</span>`:''}</td><td>${esc(b.category||'—')}</td><td>${esc(b.city||'—')}</td><td><span class="chip">${esc(BSTL[b.stage]||'')}</span></td><td>${S.projects.filter(p=>(p.brand||'').toLowerCase()===(b.name||'').toLowerCase()).length}</td></tr>`).join('')}</tbody></table></div>`
+  ${bs.length?`<div class="card scroll"><table class="list stack"><thead><tr><th>Marca</th><th>Contacto</th><th>Categoría</th><th>Ciudad</th><th>Etapa</th><th>Proyectos</th></tr></thead><tbody>${bs.map(b=>`<tr><td><button class="link" style="text-decoration:none;color:inherit;font-weight:600;text-align:left" data-act="open-brand" data-id="${esc(b.id)}">${esc(b.name)}</button><br><a href="#marca:${encodeURIComponent(b.id)}" class="meta" style="font-weight:500">Portal de la marca →</a>${window.pxUnread&&window.pxUnread(b.id)?` <span class="n">${window.pxUnread(b.id)} nuevo${window.pxUnread(b.id)>1?'s':''}</span>`:''}</td><td>${esc(b.contact||'—')}${b.email?`<br><span class="meta">${esc(b.email)}</span>`:''}</td><td>${esc(b.category||'—')}</td><td>${esc(b.city||'—')}</td><td><span class="chip">${esc(BSTL[b.stage]||'')}</span></td><td>${S.projects.filter(p=>(p.brand||'').toLowerCase()===(b.name||'').toLowerCase()).length}</td></tr>`).join('')}</tbody></table></div>`
   :'<div class="card"><p class="empty">Aún no hay marcas. Agrégalas a mano o tráelas del formulario.</p></div>'}${S.isOwner?sheetBox('brands'):''}${importBox('brands')}`;
 }
 function viewExploradoras(){
@@ -950,9 +950,10 @@ async function finToggle(id){
 
 function render(){
   const v=S.view;renderNav();
-  const html=gated()?viewGate():needsSign()?viewSign():({'mi-espacio':viewMiEspacio,hoy:viewHoy,inbox:viewInbox,'mis-pagos':viewMisPagos,finanzas:viewFinanzas,proyectos:viewProyectos,tareas:viewTareas,metas:viewMetas,calendario:viewCalendario,archivos:viewArchivos,equipo:viewEquipo,general:viewGeneral,marcas:viewMarcas,exploradoras:viewExploradoras}[v]||viewHoy)();
+  const html=gated()?viewGate():needsSign()?viewSign():({'mi-espacio':viewMiEspacio,hoy:viewHoy,inbox:viewInbox,'mis-pagos':viewMisPagos,finanzas:viewFinanzas,proyectos:viewProyectos,tareas:viewTareas,metas:viewMetas,calendario:viewCalendario,archivos:viewArchivos,equipo:viewEquipo,general:viewGeneral,marcas:viewMarcas,marca:(window.viewMarcaPortal||viewMarcas),exploradoras:viewExploradoras}[v]||viewHoy)();
   const act=document.activeElement;const keep=act&&(act.id==='rem'||(act.dataset&&act.dataset.note)||(act.id==='msgtext'&&act.value))?(act.value||' '):null;const qFocus=act&&act.dataset&&['q','xq','bq'].includes(act.dataset.act)?act.dataset.act:null;
   if(keep!==null){if(S.view==='inbox'&&act.id==='msgtext'){const box=$('#msgs');const nb=document.createElement('div');nb.innerHTML=html;const fresh=nb.querySelector('#msgs');const th=nb.querySelector('.threads');if(box&&fresh){box.innerHTML=fresh.innerHTML;box.scrollTop=box.scrollHeight;}const oth=$('.threads');if(oth&&th)oth.innerHTML=th.innerHTML;markSeen();}return renderLayer();}
+  if(v==='marca'&&window.pxKeep&&window.pxKeep())return renderLayer();
   $('#main').innerHTML=viewAsBar()+html;
   if(qFocus){const q=document.querySelector(`[data-act="${qFocus}"]`);if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}
   renderLayer();
@@ -964,7 +965,7 @@ function renderLayer(){
   l.innerHTML=layer();keep.forEach(t=>l.appendChild(t));
   const af=l.querySelector('[autofocus]');if(af)af.focus();
 }
-function go(){const h=(location.hash||'#hoy').slice(1);S.view=[...VIEWS,...ADMIN_VIEWS].some(x=>x[0]===h)?h:'hoy';S.open=null;$('#layer').innerHTML='';render();window.scrollTo(0,0);}
+function go(){const h=decodeURIComponent((location.hash||'#hoy').slice(1));if(h.startsWith('marca:')&&window.pxOpen){S.view='marca';window.pxOpen(h.slice(6));}else S.view=[...VIEWS,...ADMIN_VIEWS].some(x=>x[0]===h)?h:'hoy';S.open=null;$('#layer').innerHTML='';render();window.scrollTo(0,0);}
 window.addEventListener('hashchange',go);
 
 /* ---------- acciones ---------- */
@@ -1207,8 +1208,10 @@ async function start(){
   db.doc('settings/reminder').onSnapshot((s)=>{S.reminder=s.exists?s.data():null;done('rem',s.metadata);},fail);
   wantNames();
 }
+window.BS={S,esc,render,renderNav,toast,may,opts,money,MES,myName};
 start();
 }
 </script>
+<script src="portal-admin.js"></script>
 </body>
 </html>

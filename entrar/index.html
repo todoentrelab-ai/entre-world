@@ -82,7 +82,7 @@ class Component extends DCLogic {
       { id: 'brands', label: 'MARCAS', title: 'El espacio de tu marca.', desc: 'Sigue tu proyecto, tus sesiones y lo que descubrimos.', bg: '#F6D7C5', soonTitle: 'Estamos preparando el espacio de tu marca.', soonText: 'Aquí vas a poder seguir tu temporada en el estudio, tus reportes de pistas y lo que vamos descubriendo con tu marca. Mientras lo terminamos, cuéntanos de tu marca y platicamos.', ctaHref: (window.DCMount ? '/para-marcas/' : 'Marcas.dc.html') + '#platiquemos', ctaLabel: 'Quiero platicar →' },
       { id: 'explorers', label: 'EXPLORADORAS', title: 'Tu lugar en ENTRE.', desc: 'Tus invitaciones, tus marcas probadas y tu perfil.', bg: '#E7B5BE', soonTitle: 'Tu lugar en ENTRE está en camino.', soonText: 'Aquí vas a ver tus invitaciones, las marcas que has explorado y tu perfil. Mientras lo terminamos, súmate a la comunidad y te avisamos cuando abra.', ctaHref: window.DCMount ? '/para-exploradoras/' : 'Exploradoras.dc.html', ctaLabel: 'Quiero ser exploradora →' }
     ];
-    const spaces = defs.map((d) => ({ ...d, pick: () => { if (d.id === 'team') { window.location.href = '/backstage/'; return; } this.setState({ space: d.id }); } }));
+    const spaces = defs.map((d) => ({ ...d, pick: () => { if (d.id === 'team') { window.location.href = '/backstage/'; return; } if (d.id === 'brands') { window.location.href = '/mi-marca/'; return; } this.setState({ space: d.id }); } }));
     const cur = spaces.find((s) => s.id === this.state.space) || spaces[0];
     return {
       spaces, cur,
