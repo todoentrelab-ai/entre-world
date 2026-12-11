@@ -18,7 +18,8 @@ a{color:#493A38}a:hover{color:#A8472A}
 .av ul{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
 </style>
 
-
+<script>window.ENTRE_GA_ID='G-DZ1ZYKH2E8';</script>
+<script src="/consent.js" defer></script>
 </head>
 <body>
 <div id="dc-root"></div>
@@ -42,7 +43,7 @@ a{color:#493A38}a:hover{color:#A8472A}
 <section style="max-width: 1100px; margin: 0 auto; padding: 72px 32px 40px">
 <span style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #A8472A">Privacidad</span>
 <h1 style="margin: 16px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(44px, 5.6vw, 76px); line-height: 1; letter-spacing: -0.02em">Aviso de privacidad</h1>
-<p style="margin: 18px 0 0; font-size: 15px; color: #6E5E5B">Última actualización: 26 de noviembre de 2026</p>
+<p style="margin: 18px 0 0; font-size: 15px; color: #6E5E5B">Última actualización: 10 de diciembre de 2026</p>
 
 <h2 style="margin: 48px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 30px">En corto</h2>
 <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
@@ -108,7 +109,7 @@ a{color:#493A38}a:hover{color:#A8472A}
 <h2 id="compartimos">4. Con quién compartimos tus datos</h2>
 <ul>
 <li>Marcas participantes. Reciben resultados agregados y sin datos que te identifiquen. Solo compartiremos fotografías, videos u opiniones con tu nombre si nos das tu consentimiento para esa transferencia.</li>
-<li>Proveedores que nos ayudan a operar, Google para formularios y hojas de cálculo; Netlify para el sitio web. Solo tratan tus datos por cuenta de ENTRE y para las finalidades de este aviso.</li>
+<li>Proveedores que nos ayudan a operar, Google para formularios, hojas de cálculo y, solo si la aceptas, la analítica del sitio (Google Analytics); Netlify para el sitio web. Solo tratan tus datos por cuenta de ENTRE y para las finalidades de este aviso.</li>
 <li>Autoridades, cuando una ley lo exija.</li>
 </ul>
 <p><strong>No vendemos tus datos personales.</strong></p>
@@ -122,9 +123,13 @@ a{color:#493A38}a:hover{color:#A8472A}
 <p>Puedes retirar tu consentimiento o pedir que dejemos de usar tus datos para alguna finalidad escribiendo a <a href="mailto:todo.entrelab@gmail.com">todo.entrelab@gmail.com</a>. Te incluiremos en nuestra lista interna de exclusión. Algunas finalidades necesarias pueden requerir que conservemos datos por obligaciones legales.</p>
 
 <h2 id="cookies">7. Cookies y tecnologías similares</h2>
-<p>Las cookies son pequeños archivos que un sitio guarda en tu navegador para funcionar, recordar tus preferencias o entender cómo se usa.</p>
-<p>Por ahora, entre-world.com solo utiliza las cookies técnicas necesarias para que el sitio y los formularios funcionen, a través de nuestro proveedor de alojamiento (Netlify). No usamos cookies de analítica ni de publicidad.</p>
-<p>Si en el futuro las incorporamos, actualizaremos este aviso, te diremos qué herramientas usamos y podrás aceptarlas o rechazarlas desde el sitio.</p>
+<p>Las cookies son pequeños archivos que un sitio guarda en tu navegador para funcionar, recordar tus preferencias o entender cómo se usa. En entre-world.com usamos dos tipos:</p>
+<ul>
+<li><strong>Necesarias:</strong> permiten que el sitio y los formularios funcionen, a través de nuestro proveedor de alojamiento (Netlify).</li>
+<li><strong>De analítica, solo si las aceptas:</strong> usamos Google Analytics, de Google LLC, para saber cuántas personas visitan el sitio, qué páginas ven, desde qué tipo de dispositivo y desde qué ciudad o país aproximado. Usamos esta información para mejorar el sitio; no la usamos para identificarte ni para publicidad. Google puede tratar estos datos en servidores fuera de México.</li>
+</ul>
+<p>La primera vez que entras te preguntamos si aceptas la analítica, y puedes cambiar tu elección cuando quieras desde este aviso.</p>
+<p><button type="button" onClick="{{ cookies }}" style="background: none; border: 1.5px solid #493A38; border-radius: 999px; padding: 10px 18px; font: inherit; font-size: 15px; color: #493A38; cursor: pointer">Cambiar mis preferencias de cookies</button></p>
 <p>También puedes bloquear o borrar las cookies desde la configuración de privacidad de tu navegador (Chrome, Safari, Firefox o Edge). Si bloqueas las necesarias, algunas partes del sitio podrían no funcionar.</p>
 
 <h2 id="cambios">8. Cambios a este aviso</h2>
@@ -148,7 +153,7 @@ a{color:#493A38}a:hover{color:#A8472A}
 <script>
 
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  renderVals() { return { cookies: () => { if (window.entreCookies) window.entreCookies(); } }; }
 }
 
 DCMount(Component);
