@@ -134,6 +134,20 @@
     };
   }
   var db = { collection: colRef, doc: docRef };
+  // Resincroniza todo lo cargado al volver a la pestaña y cada 5 min: así lo borrado por otra persona
+  // desaparece aunque se haya perdido el aviso en tiempo real (pestaña dormida, conexión intermitente).
+  var lastSync = Date.now();
+  function resync() {
+    lastSync = Date.now();
+    Object.keys(colListeners).forEach(function (key) {
+      if (!(colListeners[key] || []).length) return;
+      var i = key.indexOf('|'); var t = key.slice(0, i), u = key.slice(i + 1) || null;
+      load(t, u).catch(function () {});
+    });
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - lastSync > 30000) resync(); });
+  window.addEventListener('focus', function () { if (Date.now() - lastSync > 30000) resync(); });
+  setInterval(function () { if (!document.hidden) resync(); }, 300000);
 
   // ---------- usuaria ----------
   var session = null;
