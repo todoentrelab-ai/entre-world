@@ -551,9 +551,11 @@ function markSeen(){
   },400);
 }
 function avisosCard(){
-  const ns=myNotifs().slice(0,8);const un=myNotifs().filter(n=>!n.read).length;
-  if(!S.me||!ns.length)return '';
-  return `<section class="card rose" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap"><h2>Avisos${un?` <span class="chip s-atorada">${un} nuevos</span>`:''}</h2>${un?`<button class="link" data-act="read-all">Marcar todo como leído</button>`:''}</div>
+  const all=myNotifs();const unread=all.filter(n=>!n.read);const un=unread.length;
+  const ns=S.showOldNotifs?all.slice(0,12):unread.slice(0,12);
+  if(!S.me||!all.length)return '';
+  if(!ns.length)return `<p class="meta" style="grid-column:1/-1;margin:0">Sin avisos nuevos · <button class="link" data-act="old-notifs">Ver avisos anteriores</button></p>`;
+  return `<section class="card rose" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap"><h2>Avisos${un?` <span class="chip s-atorada">${un} nuevos</span>`:''}</h2><span style="display:flex;gap:14px">${un?`<button class="link" data-act="read-all">Marcar todo como leído</button>`:''}<button class="link" data-act="old-notifs">${S.showOldNotifs?'Ocultar leídos':'Ver anteriores'}</button></span></div>
   ${ns.map(n=>`<div class="row"><button class="taskbtn${n.read?'':' unread'}" data-act="notif" data-id="${esc(n.id)}">${n.read?'':'<span class="dot" aria-hidden="true"></span>'}${esc(n.text)}<br><span class="meta">${esc(when(n.at))}</span></button></div>`).join('')}</section>`;
 }
 function viewInbox(){
@@ -1025,6 +1027,7 @@ document.addEventListener('click',async(ev)=>{
     if(n.ref&&n.ref.k==='task'&&S.tasks.some(t=>t.id===n.ref.id)){S.open={k:'task',id:n.ref.id};$('#layer').innerHTML='';renderLayer();}
     else if(n.ref&&n.ref.k==='project'&&S.projects.some(p=>p.id===n.ref.id)){S.open={k:'project',id:n.ref.id};$('#layer').innerHTML='';renderLayer();}
     else if(n.ref&&n.ref.k==='thread'){S.thread=n.ref.id;if(location.hash==='#inbox')render();else location.hash='inbox';}}
+  else if(a==='old-notifs'){S.showOldNotifs=!S.showOldNotifs;render();}
   else if(a==='read-all'){for(const n of myNotifs().filter(n=>!n.read))await upd('notifs',n.id,{read:true});}
   else if(a==='close-project'){const p=S.projects.find(x=>x.id===id);if(!p)return;const openT=S.tasks.filter(t=>t.project===id&&open(t)).length;
     if(await upd('projects',id,{status:'hecha',closedAt:Date.now(),prevStatus:p.status})){toast(openT?`Proyecto cerrado. Ojo: tenía ${openT} tareas abiertas.`:'Proyecto cerrado',{label:'Deshacer',run:()=>upd('projects',id,{status:p.status||'en-curso',closedAt:0})});S.open=null;$('#layer').innerHTML='';render();}}
